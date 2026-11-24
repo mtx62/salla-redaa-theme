@@ -30,18 +30,19 @@
 @import './05-utilities/font-customization';
 
 :root {
-  --color-primary: #c84b20;
-  --color-primary-dark: #ab3813;
+  --color-primary: #76ABAE;
+  --color-primary-dark: #58888b;
   --color-primary-reverse: #ffffff;
-  --color-secondary: #493039;
-  --color-title: #493039;
-  --title-color: #493039;
-  --secondary-color: #493039;
-  --top-header-bg: #f4e8d6;
-  --main-text-color: #493039;
-  --color-text: #79675d;
-  --bg-gray: #fff9ed;
-  --color-grey: #fff9ed;
+  --color-secondary: #303841;
+  --color-title: #303841;
+  --title-color: #303841;
+  --secondary-color: #303841;
+  --top-header-bg: #EFE8DD;
+  --theme-bg-color: #EFE8DD;
+  --main-text-color: #303841;
+  --color-text: #505c68;
+  --bg-gray: #f7f3ed;
+  --color-grey: #f7f3ed;
   --s-radius: 10px;
 }
 

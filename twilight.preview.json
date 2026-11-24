@@ -1,13 +1,14 @@
 {
   "enabled": true,
   "settings": {
-    "theme_color_primary": "#c84b20",
-    "theme_color_secondary": "#493039",
-    "theme_top_header_bg": "#f4e8d6",
+    "theme_color_primary": "#76ABAE",
+    "theme_color_secondary": "#303841",
+    "theme_top_header_bg": "#EFE8DD",
+    "theme_bg_color": "#EFE8DD",
     "header_custom_logo": "",
     "header_layout": "default",
     "enable_more_menu": true,
-    "header_show_store_info": true,
+    "header_show_store_info": false,
     "header_store_info_home_only": true,
     "header_is_sticky": false,
     "topnav_is_dark": false,

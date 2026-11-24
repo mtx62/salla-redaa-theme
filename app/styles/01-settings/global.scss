@@ -14,15 +14,16 @@ $top-header-bg: var(--top-header-bg);
 // Default CSS custom properties (Inspiration: generic-store-astro)
 :root {
   --s-radius: 10px;
-  --color-primary: #c84b20;
-  --color-primary-dark: #ab3813;
+  --color-primary: #76ABAE;
+  --color-primary-dark: #58888b;
   --color-primary-reverse: #ffffff;
-  --top-header-bg: #f4e8d6;
-  --secondary-color: #493039;
-  --title-color: #493039;
+  --top-header-bg: #EFE8DD;
+  --theme-bg-color: #EFE8DD;
+  --secondary-color: #303841;
+  --title-color: #303841;
   --infinte-color: #c9c9c9;
-  --main-text-color: #493039;
-  --main-text-color-dark: #2b2d34;
+  --main-text-color: #303841;
+  --main-text-color-dark: #222831;
   --color-text: #79675d;
   --bg-gray: #fff9ed;
   --color-grey: #fff9ed;

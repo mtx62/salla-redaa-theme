@@ -329,12 +329,12 @@ export const EnhancedSlider = memo(function EnhancedSlider({ data }: EnhancedSli
 
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
 
-  // Only activate header overlay when the current active slide is a video
+  // Keep hero overlay active for the hero block whenever it contains a video slide so layout and header height remain stable across slide changes
   const activeSlide = slides[activeSlideIndex] ?? slides[0];
   const activeIsVideo = motionAllowed && Boolean(
     parseSlideVideo(activeSlide?.video || (activeSlide as Record<string, unknown>)?.[`slides.video`])
   );
-  const isOverlayActive = isFirstBlock && activeIsVideo;
+  const isOverlayActive = isFirstBlock && (hasVideo || activeIsVideo);
 
   useEffect(() => {
     if (isOverlayActive && typeof document !== 'undefined') {
@@ -360,7 +360,7 @@ export const EnhancedSlider = memo(function EnhancedSlider({ data }: EnhancedSli
   const first = slides[0];
 
   return (
-    <div className="enhanced-slider" ref={root}>
+    <div className={`enhanced-slider ${activeIsVideo ? 'enhanced-slider--video-active' : 'enhanced-slider--image-active'}`} ref={root}>
       <SallaSlider
         id={`main-slider-${position}`}
         // Swiper's autoplay redraws every frame for its countdown, so a single slide skips it.

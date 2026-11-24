@@ -61,7 +61,7 @@ describe('topnav_is_dark (body.topnav-is-dark)', () => {
     const root = await compile('header.scss');
 
     const topnav = declarations(root, 'body.topnav-is-dark .site-header__topnav');
-    expect(topnav['background-color']).toBe('var(--top-header-bg, #333e59)');
+    expect(topnav['background-color']).toBe('var(--top-header-bg, #EFE8DD)');
     expect(topnav.color).toContain('rgb(209 213 219'); // gray-300
   });
 

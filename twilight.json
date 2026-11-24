@@ -40,7 +40,7 @@
             "id": "theme_color_primary",
             "format": "color",
             "required": false,
-            "value": "#c84b20",
+            "value": "#76ABAE",
             "description": "اللون الرئيسي للأزرار والروابط وشارات المنتجات."
         },
         {
@@ -50,8 +50,8 @@
             "id": "theme_color_secondary",
             "format": "color",
             "required": false,
-            "value": "#493039",
-            "description": "لون عناوين المنتجات والأقسام."
+            "value": "#303841",
+            "description": "لون عناوين المنتجات والأقسام والأزرار الداكنة."
         },
         {
             "type": "string",
@@ -60,8 +60,18 @@
             "id": "theme_top_header_bg",
             "format": "color",
             "required": false,
-            "value": "#f4e8d6",
+            "value": "#EFE8DD",
             "description": "لون خلفية الشريط العلوي (Top Header)."
+        },
+        {
+            "type": "string",
+            "icon": "sicon-color-palette",
+            "label": "لون خلفية المتجر الرئيسية",
+            "id": "theme_bg_color",
+            "format": "color",
+            "required": false,
+            "value": "#EFE8DD",
+            "description": "لون خلفية صفحات المتجر بالكامل (Body Background)."
         },
         {
             "type": "string",
@@ -135,8 +145,8 @@
             "id": "header_show_store_info",
             "format": "switch",
             "required": false,
-            "value": true,
-            "selected": true,
+            "value": false,
+            "selected": false,
             "conditions": [
                 {
                     "id": "header_layout",

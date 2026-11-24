@@ -150,6 +150,45 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
 
   const imgRatio = productImageRatio(theme?.settings?.product_card_img_ratio);
 
+  const settings = theme?.settings as Record<string, unknown> | undefined;
+  const primaryColor =
+    (settings?.theme_color_primary as string) ||
+    (settings?.primary_color as string) ||
+    (settings?.color_primary as string) ||
+    '#76ABAE';
+  const secondaryColor =
+    (settings?.theme_color_secondary as string) ||
+    (settings?.secondary_color as string) ||
+    (settings?.color_secondary as string) ||
+    '#303841';
+  const bgColor =
+    (settings?.theme_bg_color as string) ||
+    (settings?.theme_top_header_bg as string) ||
+    (settings?.top_header_bg as string) ||
+    (settings?.top_header_color as string) ||
+    '#EFE8DD';
+  const topHeaderBg =
+    (settings?.theme_top_header_bg as string) ||
+    (settings?.top_header_bg as string) ||
+    (settings?.top_header_color as string) ||
+    bgColor;
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.style.setProperty('--color-primary', primaryColor);
+    root.style.setProperty('--color-primary-dark', `color-mix(in srgb, ${primaryColor} 82%, black)`);
+    root.style.setProperty('--secondary-color', secondaryColor);
+    root.style.setProperty('--color-secondary', secondaryColor);
+    root.style.setProperty('--title-color', secondaryColor);
+    root.style.setProperty('--color-title', secondaryColor);
+    root.style.setProperty('--main-text-color', secondaryColor);
+    root.style.setProperty('--store-ink', secondaryColor);
+    root.style.setProperty('--top-header-bg', topHeaderBg);
+    root.style.setProperty('--theme-bg-color', bgColor);
+    root.style.setProperty('--store-paper', bgColor);
+    root.style.setProperty('--store-paper-deep', bgColor);
+  }, [primaryColor, secondaryColor, topHeaderBg, bgColor]);
+
   return (
     <>
       <div

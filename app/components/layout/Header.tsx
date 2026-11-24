@@ -37,40 +37,16 @@ const hasSocialLinks = (social?: object) =>
   Object.entries(social ?? {}).some(([key, value]) => Boolean(value) && key !== 'whatsapp');
 
 /** Search trigger — opens the Salla search modal via the `search::open` event. */
-function SearchButton({ label, isDefault }: { label: string; isDefault?: boolean }) {
-  if (isDefault) {
-    return (
-      <button
-        type="button"
-        className="header-action site-header__search"
-        aria-label={label}
-        onClick={openSearch}
-      >
-        <ReferenceIcon name="search" />
-      </button>
-    );
-  }
-
+function SearchButton({ label }: { label: string; isDefault?: boolean }) {
   return (
-    <>
-      <button
-        type="button"
-        className="site-header__search-field site-header__search-tab hidden lg:flex"
-        aria-label={label}
-        onClick={openSearch}
-      >
-        <ReferenceIcon name="search" />
-        <span className="site-header__search-tab-label">{label}</span>
-      </button>
-      <button
-        type="button"
-        className="header-action site-header__search lg:hidden"
-        aria-label={label}
-        onClick={openSearch}
-      >
-        <ReferenceIcon name="search" />
-      </button>
-    </>
+    <button
+      type="button"
+      className="header-action site-header__search"
+      aria-label={label}
+      onClick={openSearch}
+    >
+      <ReferenceIcon name="search" />
+    </button>
   );
 }
 
@@ -181,13 +157,7 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
   // Store name, description, social and contacts under the logo: lite layout only,
   // when `header_show_store_info` is on, and on the home page alone unless
   // `header_store_info_home_only` is turned off.
-  const introSettings = theme?.settings as
-    | { header_show_store_info?: boolean; header_store_info_home_only?: boolean }
-    | undefined;
-  const showIntro =
-    !isDefaultLayout &&
-    introSettings?.header_show_store_info !== false &&
-    (introSettings?.header_store_info_home_only === false || isHomePage);
+  const showIntro = false;
   // Marker in the flow, right where the main bar sits. The bar pins once this
   // scrolls out the top of the viewport (see below).
   const stickySentinelRef = useRef<HTMLDivElement>(null);
@@ -272,9 +242,7 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
                 aria-expanded={navOpen}
                 onClick={() => setNavOpen(true)}
               >
-                {isDefaultLayout ? <ReferenceIcon name="apps" /> : (
-                  <span className="site-header__burger" aria-hidden="true"><span /><span /><span /></span>
-                )}
+                <ReferenceIcon name="apps" />
               </button>
             </div>
 
@@ -289,7 +257,9 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
                 width={140}
                 height={48}
               />
-              <span className="sr-only">{store?.name || 'Store'}</span>
+              <span className={isDefaultLayout ? "sr-only" : "site-header__brand-name"}>
+                {store?.name || 'Store'}
+              </span>
             </Link>
 
             {isDefaultLayout && (
