@@ -4,6 +4,10 @@ This document records the modifications made to `salla-react-theme` based on the
 
 ---
 
+## [Portal slides compressed for upload] - 2026-12-28
+
+- Portal screenshot uploader enforces a 200KB per-image limit (1600x1200 max dimensions). Converted the five showcase PNGs (~1.7MB each) to WebP q80 (22-112KB), replaced the PNGs in `docs/marketplace/`, updated listing references, removed the temporary `public/__slide1.png` capture copy.
+
 ## [Marketplace screenshots refresh — new design proof] - 2026-12-27
 
 - Replaced the four stale Nov-17 showcase slides with five 1600x1200 captures of the current fashion-editorial design, taken from the live demo-store preview: identity hero, shoppable lookbook pins, seasonal tabs, limited-offer countdown, and product-page coupon with copy button.

@@ -81,31 +81,31 @@
 
 #### السلايدات التسويقية وبيانات الإدخال المعتمدة (وفق قيود سلة: العنوان ≤ 30 حرف، الوصف ≤ 100 حرف):
 
-1. **الصورة 1:** `docs/marketplace/slide-1-identity.png` (1600x1200)
+1. **الصورة 1:** `docs/marketplace/slide-1-identity.webp` (1600x1200)
    * **العنوان (عربي):** `هوية تحريرية لمتاجر الأزياء` (26 حرف)
    * **الوصف (عربي):** `واجهة تحريرية دافئة بخطوط عربية فاخرة وألوان هادئة صممت خصيصا لمتاجر العبايات والأزياء المحتشمة.` (95 حرف)
    * **العنوان (إنجليزي):** `Fashion Editorial Identity` (26 حرف)
    * **الوصف (إنجليزي):** `Warm editorial storefront with refined Arabic type, crafted for abaya and modest-fashion boutiques.` (98 حرف)
 
-2. **الصورة 2:** `docs/marketplace/slide-2-lookbook.png` (1600x1200)
+2. **الصورة 2:** `docs/marketplace/slide-2-lookbook.webp` (1600x1200)
    * **العنوان (عربي):** `إطلالة تسوقية تفاعلية` (21 حرف)
    * **الوصف (عربي):** `نقاط على صورة الإطلالة يحددها التاجر تفتح المنتجات مباشرة من الصورة.` (66 حرف)
    * **العنوان (إنجليزي):** `Shoppable Lookbook` (18 حرف)
    * **الوصف (إنجليزي):** `Merchant-placed hotspots on the lookbook image open products directly.` (69 حرف)
 
-3. **الصورة 3:** `docs/marketplace/slide-3-seasonal.png` (1600x1200)
+3. **الصورة 3:** `docs/marketplace/slide-3-seasonal.webp` (1600x1200)
    * **العنوان (عربي):** `مجموعات موسمية بتبويبات` (22 حرف)
    * **الوصف (عربي):** `تبويبات صيف وشتاء ومناسبات، لكل تبويب منتجات أو تصنيف يختاره التاجر.` (68 حرف)
    * **العنوان (إنجليزي):** `Seasonal Collection Tabs` (24 حرف)
    * **الوصف (إنجليزي):** `Summer, winter and occasion tabs, each with merchant-chosen products or categories.` (83 حرف)
 
-4. **الصورة 4:** `docs/marketplace/slide-4-countdown.png` (1600x1200)
+4. **الصورة 4:** `docs/marketplace/slide-4-countdown.webp` (1600x1200)
    * **العنوان (عربي):** `عداد العرض المحدود` (18 حرف)
    * **الوصف (عربي):** `عداد تنازلي لعرض محدود بتاريخ انتهاء يحدده التاجر، مع منتجات مختارة بأسعار الخصم.` (80 حرف)
    * **العنوان (إنجليزي):** `Limited Offer Countdown` (23 حرف)
    * **الوصف (إنجليزي):** `Countdown to a merchant-set offer end date, with hand-picked products at sale prices.` (85 حرف)
 
-5. **الصورة 5:** `docs/marketplace/slide-5-coupon.png` (1600x1200)
+5. **الصورة 5:** `docs/marketplace/slide-5-coupon.webp` (1600x1200)
    * **العنوان (عربي):** `كوبون خصم في صفحة المنتج` (24 حرف)
    * **الوصف (عربي):** `كوبون يحدده التاجر يظهر قرب السعر مع زر نسخ فوري، وعداد لخصم سلة ينتهي تلقائيا.` (78 حرف)
    * **العنوان (إنجليزي):** `Product Coupon & Sale Timer` (27 حرف)
