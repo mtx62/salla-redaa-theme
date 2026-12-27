@@ -4,6 +4,17 @@ This document records the modifications made to `salla-react-theme` based on the
 
 ---
 
+## [Republish prep — rename, portal metadata, withdrawal] - 2026-12-27
+
+- Renamed the theme to «الرداء» / «Redaa» (one word under 14 chars per marketplace rule; «رداء» was already taken by another theme). Updated `twilight.json` name + niche description (ar/en), `package.json` name (`redaa`), and the titles in `docs/marketplace/MARKETPLACE_LISTING.md` and `docs/STORE_SUBMISSION.md`.
+- Partners portal (via API): price 150 → 250 SAR, categories narrowed to Fashion only, previous publication request withdrawn so the theme is editable again for demo-store setup and fresh screenshots.
+
+### Verification
+- `pnpm check:manifest --strict`: 0 errors, 0 warnings.
+- `pnpm typecheck`: passed.
+- `pnpm test -- --run`: 76 test files, 543 tests passed.
+- `pnpm build`: success.
+
 ## [Pre-republish audit — batch cards, size diet, niche defaults] - 2026-12-27
 
 Second pass before resubmitting to the Salla Themes Market: made the reviewer suggestions provable in a fresh store, removed the last per-item request pattern, and slimmed the payload.

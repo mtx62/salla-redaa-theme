@@ -1,4 +1,4 @@
-# Store Submission Brief — رداء جديد / Redaa Jadeed
+# Store Submission Brief — الرداء / Redaa
 
 This brief maps the theme to the Salla Theme Store review criteria and the ten suggested fashion features. It is written for reviewers and merchants evaluating the preview.
 

@@ -1,11 +1,11 @@
 # حزمة التقديم على متجر ثيمات سلة (Salla Partners Marketplace)
-## ثيم: رِداء جديد | Redaa Jadeed Luxury E-commerce Theme
+## ثيم: الرداء | Redaa Luxury Fashion Theme
 
 ---
 
 ### 1. البيانات الأساسية للثيم (Basic Information)
 - **اسم الثيم بالعربية:** ثيم رِداء جديد الفاخر
-- **اسم الثيم بالإنجليزية:** Redaa Jadeed Luxury Theme
+- **اسم الثيم بالإنجليزية:** Redaa Luxury Fashion Theme
 - **المعرف التقني (Slug):** `redaa-jadeed`
 - **الإصدار الحالي:** `1.0.0`
 - **المستودع البرمجي (Repository):** `https://github.com/mtx62/salla-redaa-theme`

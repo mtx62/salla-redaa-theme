@@ -1,8 +1,8 @@
 {
   "type": "react",
   "name": {
-    "ar": "رداء جديد",
-    "en": "Redaa Jadeed"
+    "ar": "الرداء",
+    "en": "Redaa"
   },
   "repository": "https://github.com/mtx62/salla-redaa-theme",
   "author_email": "3zoznr@gmail.com",
@@ -3568,7 +3568,7 @@
   ],
   "support_url": "https://salla.com/",
   "description": {
-    "ar": "مجموعة كبيرة من المزايا لدعم تجارتك وتقديم تجربة تسوق مثيرة لعملائك",
-    "en": "A wide range of features to support your business and provide an exciting shopping experience for your customers"
+    "ar": "ثيم تحريري فاخر لمتاجر العبايات والأزياء المحتشمة: إطلالات تسوقية، مجموعات موسمية، ريلز منتجات، وأدوات خصم ترفع التحويل",
+    "en": "A fashion-editorial theme for abaya and modest-fashion boutiques: shoppable lookbooks, seasonal collections, product reels, and conversion tools"
   }
 }
