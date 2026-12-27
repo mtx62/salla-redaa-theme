@@ -2,10 +2,6 @@
    Generic Store Front styling — Matches docs/inspiration/generic store-tailwindcss-final
    ========================================================================= */
 
-:root {
-  --store-hero-height: 720px;
-}
-
 /* Animations for Hero floating leaf/shapes */
 @keyframes rotaleLeaf {
   from {
@@ -36,17 +32,17 @@
     aspect-ratio: auto;
   }
   .s-slider-nav-arrow {
-    color: #3d4750 !important;
+    color: var(--secondary-color, #3D3633) !important;
     &:hover {
-      background: #e9ecf7 !important;
+      background: var(--atelier-band, #D9CFC9) !important;
     }
   }
   .store-hero__cta {
     margin-top: 28px;
-    border: 1px solid #3d4750;
-    border-radius: 10px;
+    border: 1px solid var(--secondary-color, #3D3633);
+    border-radius: 0;
     background: transparent;
-    color: #3d4750;
+    color: var(--secondary-color, #3D3633);
     box-shadow: none;
     min-height: 44px;
     padding: 8px 24px;
@@ -57,8 +53,8 @@
     transition: all 0.3s cubic-bezier(0.32, 0.72, 0, 1);
 
     &:hover {
-      background: var(--color-primary, #6c7fd8);
-      border-color: var(--color-primary, #6c7fd8);
+      background: var(--color-primary, #88472E);
+      border-color: var(--color-primary, #88472E);
       color: #ffffff;
       transform: translateY(-2px);
     }
@@ -66,7 +62,7 @@
       transform: scale(0.98);
     }
     &:focus-visible {
-      outline: 2px solid var(--color-primary, #6c7fd8);
+      outline: 2px solid var(--color-primary, #88472E);
       outline-offset: 4px;
     }
   }
@@ -75,7 +71,7 @@
 .store-hero {
   position: relative;
   overflow: hidden;
-  background-color: #f8f8fb;
+  background-color: var(--atelier-bone, #F4F0EE);
   min-height: var(--store-hero-height);
 
   &__inner {
@@ -98,7 +94,7 @@
   &__eyebrow {
     font-size: 18px;
     font-weight: 500;
-    color: var(--color-primary, #6c7fd8);
+    color: var(--color-primary, #88472E);
     margin-bottom: 16px;
     letter-spacing: 0.03rem;
   }
@@ -107,7 +103,7 @@
     font-size: clamp(38px, 4vw, 55px);
     line-height: 1.2;
     font-weight: 700;
-    color: #3d4750;
+    color: var(--secondary-color, #3D3633);
     max-width: 560px;
     overflow-wrap: anywhere;
     letter-spacing: 0.03rem;
@@ -146,7 +142,7 @@
     inset: 0;
     z-index: -1;
     border-radius: 50%;
-    border: 1px dashed #3d4750;
+    border: 1px dashed var(--secondary-color, #3D3633);
     opacity: 0.65;
   }
 
@@ -155,7 +151,7 @@
     overflow: hidden;
     width: 100%;
     aspect-ratio: 1;
-    border-radius: 10px;
+    border-radius: 0;
 
     picture {
       display: block;
@@ -224,9 +220,9 @@
   &__item {
     text-align: center;
     padding: 30px 20px;
-    border: 1px solid #eeeeee;
-    border-radius: 10px;
-    background-color: #f8f8fb;
+    border: 1px solid var(--atelier-line, #DAD2CD);
+    border-radius: 0;
+    background-color: var(--atelier-bone, #F4F0EE);
     transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1), box-shadow 0.3s ease;
 
     &:hover {
@@ -250,7 +246,7 @@
 
     i {
       font-size: 38px;
-      color: var(--color-primary, #6c7fd8);
+      color: var(--color-primary, #88472E);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -260,7 +256,7 @@
   h3 {
     font-size: 18px;
     font-weight: 500;
-    color: #3d4750;
+    color: var(--secondary-color, #3D3633);
     margin-bottom: 6px;
     letter-spacing: 0.02rem;
   }
@@ -288,13 +284,13 @@
     }
 
     h2 {
-      color: #3d4750;
+      color: var(--secondary-color, #3D3633);
       font-size: 25px;
       font-weight: 700;
       letter-spacing: 0.03rem;
 
       span {
-        color: var(--color-primary, #6c7fd8);
+        color: var(--color-primary, #88472E);
       }
     }
 
@@ -309,7 +305,7 @@
       transition: color 0.2s ease;
 
       &:hover {
-        color: var(--color-primary, #6c7fd8);
+        color: var(--color-primary, #88472E);
       }
     }
   }
@@ -317,9 +313,9 @@
 
 /* --- Testimonials Section ------------------------------------------------ */
 .s-block--custom-testimonials {
-  background-color: #f8f8fb;
-  border-top: 1px solid #eeeeee;
-  border-bottom: 1px solid #eeeeee;
+  background-color: var(--atelier-bone, #F4F0EE);
+  border-top: 1px solid var(--atelier-line, #DAD2CD);
+  border-bottom: 1px solid var(--atelier-line, #DAD2CD);
   padding-block: 70px;
 
   .s-testimonials {
@@ -334,7 +330,7 @@
   }
 
   .s-testimonials__title {
-    color: #3d4750;
+    color: var(--secondary-color, #3D3633);
     font-size: 25px;
     font-weight: 700;
   }
@@ -347,8 +343,8 @@
 
   .testimonial-card {
     background-color: #ffffff;
-    border: 1px solid #eeeeee;
-    border-radius: 10px;
+    border: 1px solid var(--atelier-line, #DAD2CD);
+    border-radius: 0;
     text-align: center;
     flex-basis: calc((min(100vw - 40px, 1280px) - 48px) / 3);
     padding: 28px 20px;
@@ -377,14 +373,14 @@
   .testimonial-card__avatar {
     width: 60px;
     height: 60px;
-    border-radius: 10px;
+    border-radius: 0;
     object-fit: cover;
   }
 
   .testimonial-card__name {
     font-size: 18px;
     font-weight: 500;
-    color: #3d4750;
+    color: var(--secondary-color, #3D3633);
   }
 
   .testimonial-card__rating {
@@ -410,9 +406,6 @@
 
 /* --- Responsive Media Queries -------------------------------------------- */
 @media (max-width: 1023px) {
-  :root {
-    --store-hero-height: 760px;
-  }
   .store-hero__inner {
     grid-template-columns: minmax(0, 1fr);
     align-content: center;
@@ -437,9 +430,6 @@
 }
 
 @media (max-width: 639px) {
-  :root {
-    --store-hero-height: 660px;
-  }
   .store-hero__copy {
     padding-inline: 12px;
   }

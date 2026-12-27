@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useMemo, useCallback, type ReactNode } from 'react';
+import { useState, useRef, useEffect, useMemo, useCallback, type ReactNode, type CSSProperties } from 'react';
 import { HookSlot } from '@salla.sa/twilight-theme-engine/hooks';
 import { useStore } from '@salla.sa/twilight-theme-engine/hooks/useStore';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
@@ -525,11 +525,22 @@ export function ProductListPage({
     view === 'list' ? 's-products-list-horizontal-cards' : 's-products-list-vertical-cards';
   // Offers (and other filter-less lists) get the full row: 5 columns on desktop.
   const wideGridClass = !query.filters && view === 'grid' ? ' s-products-list-cols-5' : '';
+  // Merchant card density: 3, 4 or 5 per row on desktop; mobile stays 2-up.
+  const rawColumns = (theme?.settings as Record<string, unknown> | undefined)?.catalog_desktop_columns;
+  const columnValue = Array.isArray(rawColumns) ? rawColumns[0] : rawColumns;
+  const columns = String(
+    columnValue && typeof columnValue === 'object'
+      ? (columnValue as { value?: unknown }).value
+      : columnValue ?? '4'
+  );
+  const catalogColumns = ['3', '4', '5'].includes(columns) ? columns : '4';
+  const catalogVars = { '--store-catalog-cols': catalogColumns } as CSSProperties;
 
   return (
     <div
       key={listKey}
       className="container px-2.5 mb-10"
+      style={catalogVars}
       data-source={isReorder ? 'reorder' : undefined}
     >
       {theme?.settings?.product_index_show_breadcrumbs !== false && <Breadcrumb page={page} />}

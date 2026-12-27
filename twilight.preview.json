@@ -1,16 +1,16 @@
 {
   "enabled": true,
   "settings": {
-    "theme_color_primary": "#76ABAE",
-    "theme_color_secondary": "#303841",
-    "theme_top_header_bg": "#EFE8DD",
-    "theme_bg_color": "#EFE8DD",
+    "theme_color_primary": "#88472E",
+    "theme_color_secondary": "#3D3633",
+    "theme_top_header_bg": "#EEEAE8",
+    "theme_bg_color": "#EEEAE8",
     "header_custom_logo": "",
-    "header_layout": "default",
+    "header_layout": "lite",
     "enable_more_menu": true,
     "header_show_store_info": false,
     "header_store_info_home_only": true,
-    "header_is_sticky": false,
+    "header_is_sticky": true,
     "topnav_is_dark": false,
     "important_links": true,
     "squar_photo_bg_image_size": "contain",
@@ -24,80 +24,340 @@
     "sticky_add_to_cart": true,
     "show_tags": true,
     "slider_background_size": "contain",
-    "imageZoom": false
+    "imageZoom": false,
+    "coupon_code": "RIDA10",
+    "coupon_description": "استخدمي الكود عند إتمام الطلب واحصلي على خصم ١٠٪.",
+    "show_discount_countdown": true,
+    "product_card_img_ratio": "portrait",
+    "catalog_desktop_columns": "4",
+    "announcement_enabled": true,
+    "back_to_top_enabled": true,
+    "footer_policy_links": [
+      {
+        "label": "سياسة الخصوصية",
+        "value": "/pages/privacy-policy",
+        "key": "privacy"
+      },
+      {
+        "label": "الشروط والأحكام",
+        "value": "/pages/terms-and-conditions",
+        "key": "terms"
+      },
+      {
+        "label": "سياسة الاستبدال والاسترجاع",
+        "value": "/pages/refund-policy",
+        "key": "refund"
+      },
+      {
+        "label": "الأسئلة الشائعة",
+        "value": "/pages/faq",
+        "key": "faq"
+      }
+    ],
+    "complementary_title": "أكملي الإطلالة",
+    "announcement_text": "شحن مجاني للطلبات المؤهلة | تشكيلات جديدة كل أسبوع"
   },
   "layout": [
     {
-      "id": "b-4ec162a1b664",
+      "id": "b-hero",
       "path": "enhanced-slider",
       "fields": {
-        "key": "186b3f4f-25cf-4d3c-abca-cef7eed6f0ab",
         "in_container": false,
         "auto_play": true,
         "slides": [
           {
-            "image": "https://cdn.salla.sa/ZrBEO/MopzhoqpTkDObcKc8Q8n77AuydanfsGXdZO7iinH.jpg",
-            "title": "روِّج لمنتجاتك كصور متحركة",
-            "description": "اعرض المنتجات التي تود إبرازها لزوّار متجرك في هذه المساحة",
-            "without_overlay": false,
-            "video": "https://www.youtube.com/watch?v=VCPGMjCW0is"
+            "image": "/images/atelier/cover.webp",
+            "title": "أناقة هادئة لكل يوم",
+            "description": "تشكيلة مختارة بعناية من العبايات والحجابات.",
+            "btnname": "تسوّقي الآن",
+            "url": "/products"
           },
           {
-            "image": "https://cdn.salla.sa/ZrBEO/3gOhYSaIhaHxhH2IHWxJYDl9JHwxP6dGKiZFSq4K.jpg",
-            "title": "شجّع زوار متجرك على الشراء عبر عروض خاصة",
-            "description": "اعرض المنتجات التي تود إبرازها لزوّار متجرك في هذه المساحة",
-            "without_overlay": false
+            "image": "/images/atelier/abaya-shop.webp",
+            "title": "طبعات وفخامة",
+            "description": "قطع خالدة بتفاصيل دقيقة.",
+            "btnname": "اكتشفي التشكيلة",
+            "url": "/products"
+          }
+        ],
+        "hero_fullscreen": true,
+        "hero_header_overlay": true
+      }
+    },
+    {
+      "id": "b-cover",
+      "path": "atelier-cover",
+      "fields": {
+        "title": "العدد الأول",
+        "subtitle": "أناقة هادئة تُروى بتفاصيلها.",
+        "issue_label": "إصدار 2027",
+        "image": "/images/atelier/cover.webp",
+        "note": "إطلالة الغلاف: عباية بخامة فاخرة وتفاصيل يدوية دقيقة.",
+        "cta_label": "تسوّقي العدد",
+        "cta_link": "/products",
+        "product": "1050081391"
+      }
+    },
+    {
+      "id": "b-limitedoff",
+      "path": "limited-offer",
+      "fields": {
+        "title": "عرض العدد",
+        "subtitle": "قطع مختارة بسعر العدد، حتى نهاية الأسبوع.",
+        "end_datetime": "2027-01-15T23:59",
+        "products": [
+          "1050081391",
+          "1825167726",
+          "2000256099"
+        ],
+        "banner_only": false
+      }
+    },
+    {
+      "id": "b-cats",
+      "path": "main-links",
+      "fields": {
+        "show_cats": true,
+        "links": [],
+        "categories": [
+          {
+            "name": "العبايات",
+            "image": "/images/atelier/pexels-abaya.webp",
+            "url": "/products"
           },
           {
-            "image": "",
-            "video": "",
-            "title": "",
-            "description": "",
-            "btnname": "",
-            "url": "",
-            "without_overlay": false
+            "name": "الحجابات",
+            "image": "/images/atelier/fabric.webp",
+            "url": "/products"
+          },
+          {
+            "name": "الفساتين",
+            "image": "/images/atelier/look.webp",
+            "url": "/products"
+          },
+          {
+            "name": "الإكسسوارات",
+            "image": "/images/atelier/museum.webp",
+            "url": "/products"
           }
         ]
       }
     },
     {
-      "id": "b-ffc55a256612",
-      "path": "photos-slider-with-text",
+      "id": "b-banners",
+      "path": "enhanced-square-banners",
       "fields": {
-        "key": "7b65ae0b-e4d0-49d0-b723-7bf3547d5deb",
-        "in_container": false,
-        "auto_play": true,
-        "slides": [
+        "banners": [
           {
-            "image": "https://cdn.salla.sa/ZrBEO/MopzhoqpTkDObcKc8Q8n77AuydanfsGXdZO7iinH.jpg",
-            "title": "روِّج لمنتجاتك كصور متحركة",
-            "description": "اعرض المنتجات التي تود إبرازها لزوّار متجرك في هذه المساحة",
-            "without_overlay": false
+            "image": "/images/atelier/abaya-shop.webp",
+            "title": "تشكيلة العبايات",
+            "description": "لمسة عصرية تناسب كل مناسبة.",
+            "url": "/products"
           },
           {
-            "image": "https://cdn.salla.sa/ZrBEO/3gOhYSaIhaHxhH2IHWxJYDl9JHwxP6dGKiZFSq4K.jpg",
-            "title": "شجّع زوار متجرك على الشراء عبر عروض خاصة",
-            "description": "اعرض المنتجات التي تود إبرازها لزوّار متجرك في هذه المساحة",
-            "without_overlay": false
+            "image": "/images/atelier/fabric.webp",
+            "title": "الحجابات الفاخرة",
+            "description": "أقمشة ناعمة بألوان هادئة.",
+            "url": "/products"
           }
         ]
       }
     },
     {
-      "id": "b-1e0d3a621070",
-      "path": "featured-products-special-offer",
+      "id": "b-seasonal",
+      "path": "seasonal-collections",
       "fields": {
-        "key": "5534e3c8-4c3c-480c-b547-d2f74d50f39e",
-        "main_product_title": "",
-        "main_product": [],
+        "title": "مجموعات الموسم",
+        "subtitle": "تنسيقات مختارة لكل مناسبة وموسم.",
+        "per_page": "4",
+        "tabs": [
+          {
+            "title": "العبايات",
+            "type": "chosen_products",
+            "products": [
+              "1050081391",
+              "1825167726",
+              "2000256099"
+            ]
+          },
+          {
+            "title": "وصل حديثًا",
+            "type": "latest_products"
+          },
+          {
+            "title": "المناسبات",
+            "type": "best_selling"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b-fixedprodu",
+      "path": "fixed-products",
+      "fields": {
+        "title": "تشكيلة مميزة",
+        "products": {
+          "source": "latest"
+        },
+        "limit": "6"
+      }
+    },
+    {
+      "id": "b-coupon",
+      "path": "coupon-band",
+      "fields": {
+        "title": "خصم 10% على طلبك الأول",
+        "subtitle": "استخدمي الكود عند إتمام الشراء.",
+        "code": "RIDA10",
+        "note": "صالح للطلبات الجديدة فقط."
+      }
+    },
+    {
+      "id": "b-imagebanner",
+      "path": "image-banner",
+      "fields": {
+        "image": "/images/atelier/cover.webp",
+        "title": "تصاميم آسرة",
+        "subtitle": "حجابات فاخرة بتفاصيل يدوية.",
+        "btn_label": "تسوّقي العبايات",
+        "btn_url": "/products",
+        "btn_label_2": "تسوّقي الحجابات",
+        "btn_url_2": "/products",
+        "in_container": false
+      }
+    },
+    {
+      "id": "b-lookbook",
+      "path": "lookbook",
+      "fields": {
+        "title": "إطلالة العدد",
+        "subtitle": "قطعة واحدة، ثلاث لمسات، وإطلالة كاملة.",
+        "image": "/images/atelier/look.webp",
+        "points": [
+          {
+            "product": "1050081391",
+            "label": "الفستان",
+            "x": "48",
+            "y": "42"
+          },
+          {
+            "product": "1825167726",
+            "label": "الحجاب",
+            "x": "54",
+            "y": "18"
+          },
+          {
+            "product": "2000256099",
+            "label": "الحزام",
+            "x": "46",
+            "y": "62"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b-looktable",
+      "path": "look-table",
+      "fields": {
+        "title": "طاولة الإطلالة",
+        "subtitle": "قطعة واحدة، تنسيق كامل، وطلب بضغطة واحدة.",
+        "note": "أضيفي القطع كلها إلى السلة أو اختاري ما يناسبك.",
+        "products": [
+          "1050081391",
+          "1825167726",
+          "2000256099"
+        ]
+      }
+    },
+    {
+      "id": "b-reels",
+      "path": "reels-showcase",
+      "fields": {
+        "title": "بأسلوب الريلز",
+        "subtitle": "شاهدي القطع عن قرب قبل أن تختاريها.",
+        "reels": [
+          {
+            "video": "/video/look-reel-1.mp4",
+            "poster": "/images/atelier/cover.webp",
+            "product": "1050081391",
+            "caption": "لمسة الغلاف"
+          },
+          {
+            "video": "/video/look-reel-2.mp4",
+            "poster": "/images/atelier/pexels-abaya.webp",
+            "product": "1825167726",
+            "caption": "تفاصيل الحجاب"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b-marquee",
+      "path": "marquee-strip",
+      "fields": {
+        "text": "قطع خالدة لكل يوم | أناقة هادئة | تفاصيل مصنوعة بعناية"
+      }
+    },
+    {
+      "id": "b-testimonials",
+      "path": "custom-testimonials",
+      "fields": {
+        "title": "ماذا يقول عملاؤنا",
+        "description": "تجارب حقيقية من عميلاتنا.",
         "items": [
           {
-            "name": "أحدث المنتجات",
-            "type": "latest_products",
-            "category": "",
-            "chosen_products": null
+            "name": "سارة",
+            "text": "الجودة تفوق التوقعات، والتفاصيل رائعة.",
+            "stars": 5
+          },
+          {
+            "name": "نورة",
+            "text": "التوصيل سريع والتغليف أنيق جدًا.",
+            "stars": 5
+          },
+          {
+            "name": "ليان",
+            "text": "أصبح متجري المفضل للعبايات.",
+            "stars": 5
           }
         ]
+      }
+    },
+    {
+      "id": "b-photos",
+      "path": "photos-slider",
+      "fields": {
+        "items": [
+          {
+            "image": "/images/atelier/pexels-abaya.webp",
+            "url": "/products"
+          },
+          {
+            "image": "/images/atelier/look.webp",
+            "url": "/products"
+          },
+          {
+            "image": "/images/atelier/fabric.webp",
+            "url": "/products"
+          },
+          {
+            "image": "/images/atelier/museum.webp",
+            "url": "/products"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b-features",
+      "path": "store-features",
+      "fields": {}
+    },
+    {
+      "id": "b-newsletter",
+      "path": "newsletter",
+      "fields": {
+        "title": "انضمي إلى القائمة",
+        "subtitle": "كوني أول من يعرف بالتشكيلات الجديدة والعروض الخاصة."
       }
     }
   ]

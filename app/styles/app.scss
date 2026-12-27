@@ -122,3 +122,12 @@
 @import './04-components/inspiration-refresh';
 
 @import './04-components/product-experience';
+
+// Editorial identity: shoppable lookbook, seasonal edits, reels, coupons.
+@import './04-components/editorial-identity';
+
+// Khadija flat editorial layer: header, blocks, cards, footer.
+@import './04-components/khadija';
+
+// Home block scroll reveal (progressive enhancement; content visible without JS).
+@import './05-utilities/reveal';

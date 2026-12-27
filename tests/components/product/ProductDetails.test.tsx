@@ -11,6 +11,10 @@ vi.mock('@salla.sa/twilight-theme-engine/i18n', () => ({
   }),
 }));
 
+vi.mock('@salla.sa/twilight-theme-engine/providers', () => ({
+  useTwilight: () => ({ theme: { settings: {} }, store: { settings: {} } }),
+}));
+
 vi.mock('@salla.sa/twilight-theme-engine/hooks', () => ({
   HookSlot: ({ name }: { name: string }) => <div data-hook-slot={name} />,
 }));

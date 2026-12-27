@@ -38,7 +38,7 @@ function TestimonialCard({ item, index }: { item: TestimonialItem; index: number
           {Array.from({ length: 5 }).map((_, i) => (
             <StarIcon
               key={i}
-              className={i < starsCount ? 'text-[#f4a263] fill-[#f4a263]' : 'text-gray-300'}
+              className={i < starsCount ? 'is-filled' : 'is-empty'}
               aria-hidden="true"
             />
           ))}

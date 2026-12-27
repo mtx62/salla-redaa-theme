@@ -13,6 +13,8 @@ import type { ProductPageProps } from '@salla.sa/twilight-theme-engine/routes/pr
 import { ProductGallery } from './ProductGallery';
 import { ProductDetails } from './ProductDetails';
 import { AddToCartForm } from './AddToCartForm';
+import { CouponCard } from './ProductExtras';
+import { CompleteTheLook } from './CompleteTheLook';
 import { BlockHookSlot } from '../common';
 import { ProductsSlider } from '../home';
 
@@ -133,6 +135,7 @@ export function ProductPage({ product: initialProduct, page }: ProductPageProps)
 
             <HookSlot name="product:single.form.start" />
             <AddToCartForm product={product} stickyAddToCart={theme.settings.sticky_add_to_cart} />
+            <CouponCard />
             <HookSlot name="product:single.form.end" />
             {/* Twig renders this hook and its merchant blocks after the form */}
             <HookSlot name="product:single.description.end" context={{ product }} />
@@ -167,6 +170,8 @@ export function ProductPage({ product: initialProduct, page }: ProductPageProps)
         wrapper="s-before-related"
         scope={blockScope}
       />
+
+      <CompleteTheLook product={product} />
 
       <RelatedProducts productId={product.id} title={t('pages.products.similar_products')} />
 

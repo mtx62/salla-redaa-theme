@@ -4,7 +4,7 @@ import { renderToString } from 'react-dom/server';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import type { Product } from '@salla.sa/twilight-theme-engine/types';
-import { productFacts, ProductCard } from '../../../app/components/product/ProductCard';
+import { cardChoices, productFacts, ProductCard } from '../../../app/components/product/ProductCard';
 import { ProductCompareProvider } from '../../../app/components/product/ProductCompare';
 
 const state = vi.hoisted(() => ({ ids: [] as number[], fetch: vi.fn(), toggle: vi.fn(), wishlistCalls: 0 }));
@@ -83,6 +83,16 @@ describe('Reference product card', () => {
     fireEvent.keyDown(document, { key: 'Escape' });
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   });
+  it('never fetches details just because a card rendered in the listing', () => {
+    mount(<ProductCard product={{ ...product, has_options: true }} />);
+    expect(state.fetch).not.toHaveBeenCalled();
+    expect(screen.queryByRole('button', { name: 'Color: Blue' })).toBeNull();
+  });
+  it('renders swatches straight from the listing batch options without extra requests', () => {
+    mount(<ProductCard product={{ ...product, has_options: true, options: colors }} />);
+    expect(screen.getByRole('button', { name: 'Color: Blue' })).toBeTruthy();
+    expect(state.fetch).not.toHaveBeenCalled();
+  });
   it('shows a retry action when product details fail', async () => {
     state.fetch.mockRejectedValueOnce(new Error('Offline')).mockResolvedValue(product);
     mount(<ProductCard product={product} />);
@@ -110,6 +120,51 @@ describe('Reference product card', () => {
   });
 });
 
+
+describe('cardChoices', () => {
+  it('keeps only swatch and size option types and reads real values', () => {
+    const choices = cardChoices([
+      {
+        id: 1,
+        name: 'Color',
+        type: 'color',
+        details: [
+          { id: 11, name: 'Blue', color: '#334455', image: 'https://example.com/blue.jpg', is_out: false },
+          { id: 12, name: 'Invalid', color: 'red', is_out: true },
+        ],
+      },
+      { id: 2, name: 'Size', type: 'radio', details: [{ id: 21, name: 'M' }, { id: 22, name: 'L', is_out: true }] },
+      { id: 3, name: 'Note', type: 'text', details: [{ id: 31, name: 'Gift' }] },
+    ] as unknown as Parameters<typeof cardChoices>[0]);
+    expect(choices.map((choice) => choice.name)).toEqual(['Color', 'Size']);
+    expect(choices[0].values[0]).toMatchObject({
+      name: 'Blue',
+      color: '#334455',
+      image: 'https://example.com/blue.jpg',
+      unavailable: false,
+    });
+    expect(choices[0].values[1]).toMatchObject({ name: 'Invalid', unavailable: true });
+    expect(choices[0].values[1].color).toBeFalsy();
+    expect(choices[1].values).toEqual([
+      expect.objectContaining({ name: 'M', unavailable: false }),
+      expect.objectContaining({ name: 'L', unavailable: true }),
+    ]);
+  });
+
+  it('only treats a valid hex value as a color and keeps non-color values unswatched', () => {
+    const choices = cardChoices([
+      { id: 1, name: 'Color', type: 'color', details: [{ id: 11, name: 'Swatch', color: '#abcdef' }, { id: 12, name: 'Plain', color: 'red' }] },
+    ] as unknown as Parameters<typeof cardChoices>[0]);
+    expect(choices[0].values).toHaveLength(2);
+    expect(choices[0].values[0].color).toBe('#abcdef');
+    expect(choices[0].values[1].color).toBeUndefined();
+  });
+
+  it('returns no choices for products without supported options', () => {
+    expect(cardChoices()).toEqual([]);
+    expect(cardChoices([{ id: 1, name: 'Date', type: 'date', details: [] }] as unknown as Parameters<typeof cardChoices>[0])).toEqual([]);
+  });
+});
 
 describe('merchant product facts', () => {
   it('does not invent missing attributes', () => {

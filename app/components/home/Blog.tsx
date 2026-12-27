@@ -38,7 +38,7 @@ function ArticleCard({ article }: { article: BlogArticleData }) {
   const author = blogArticleAuthor(article);
   const excerpt = blogArticleExcerpt(article);
   const { created_at: createdAt } = article;
-  // The API sends the date already written out ("31 ديسمبر 2024"); only a real date is formatted.
+  // The API sends the date already written out (e.g. "31 December 2024"); only a real date is formatted.
   const date =
     typeof createdAt === 'string' && Number.isNaN(Date.parse(createdAt))
       ? createdAt

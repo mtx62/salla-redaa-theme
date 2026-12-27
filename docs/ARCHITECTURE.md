@@ -125,7 +125,7 @@ salla-react-theme/
 
 - `ProductCard.tsx` now owns its React markup. Register and override `product:card` in `router.tsx`; do not nest the engine card inside this override. Home blocks and engine lists resolve the same design. The old DOM hiding/portal insertion into engine card nodes has been removed.
 - `reference-card.scss` owns card, quick-view and comparison styles; `storefront.scss` no longer duplicates those selectors. Card content uses real ratings, category, sale prices and option values. Unrated products show empty stars; products without color options have no fabricated swatches.
-- Listing products may omit full options. Cards fetch `product.queries.detail(id)` on visibility for known option products, and on focus/hover or quick view. React Query shares cached details between repeated cards.
+- Listing cards render swatches from the options Salla returns with the listing batch; a card never fires a detail request just for becoming visible. `product.queries.detail(id)` runs only on hover/focus or quick view. React Query shares cached details between repeated cards.
 - `ProductOverlay` supplies focus restoration, focus containment, Escape/backdrop close and shared scroll locking. Quick view renders the existing `AddToCartForm`, including Salla option validation, attachments, quantities, booking and cart flow. `useProduct(initial, {isPreview})` keeps its price/stock current after option selection. Card swatches preview the option/image; purchase selections and validation live in the native form. Pass a cloned options array to the mutable widget and use its public `seedSelectedOptions` method for merchant defaults.
 - `ProductCompareProvider`, mounted once by `ThemeLayout`, holds up to four products for the current storefront session. Its tray opens a real comparison table and removes selected products. Comparison is local presentation state; wishlist/cart remain Salla-backed.
 - `ReferenceIcon` and `public/fonts/reference-icons.css` use the rounded icon font copied from the current reference. Static Dubai CSS is loaded in the document head so typography is available before deferred full CSS. Preserve the native web-component `[hidden]` state when styling slotted account triggers.
@@ -162,3 +162,12 @@ Read UI_DECISIONS.md before editing the header or panels. The search category se
 ## Product experience refinement — 2026-11-01
 
 ProductOverlay owns a fixed header and focus-contained scrolling body; children must not assume they are direct dialog descendants. product-experience.scss is loaded by full and product critical styles. AddToCartForm owns the native gifting disclosure. ProductCard.productFacts exposes only provided weight or named material/dimension/size options. ProductPage keeps SallaComments as the review authority, inside a translated product-reviews section; styling does not replace SDK data, permissions, sorting or pagination.
+
+## Khadija Storefront Layer (2026-12-16)
+
+- Presentation overrides live in `app/styles/04-components/khadija.scss`, imported after all other partials in `app.scss`, `critical.scss` and `critical-product.scss`.
+- New home blocks: `app/components/home/{CouponBand,ImageBanner,MarqueeStrip,Newsletter}.tsx`, exported from `app/components/home/index.ts`, registered in `app/router.tsx` and declared in `twilight.json`.
+- Header: `app/components/layout/AnnouncementMarquee.tsx` plus wishlist action using `@salla.sa/twilight-theme-engine/hooks/useWishlist`; settings `announcement_enabled` and `announcement_text`.
+- Footer: `app/components/layout/ThemeFooter.tsx` is mounted by `ThemeLayout` (engine Footer remains for `MobileAccountSheet` in-sheet use); `app/hooks/index.tsx` registers `BackToTop` at `HookName.BODY_END`.
+- Pattern asset: `public/images/patterns/damask.svg` (drawn locally).
+- LimitedOffer supports `banner_only` (banner and countdown without a product grid).

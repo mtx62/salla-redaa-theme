@@ -5,12 +5,13 @@ import themeTranslations from 'virtual:twilight/theme-translations';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { useUser } from '@salla.sa/twilight-theme-engine/hooks/useUser';
-import { Footer } from '@salla.sa/twilight-theme-engine/layout';
 import { Header } from './Header';
+import { ThemeFooter } from './ThemeFooter';
 import { ImportantLinksSheet } from './ImportantLinksSheet';
 import { MobileAccountSheet } from './MobileAccountSheet';
 import { MobileBottomBar } from './MobileBottomBar';
 import { MobilePageTitleBar } from './MobilePageTitleBar';
+import { useRevealOnScroll } from '../../hooks/useReveal';
 import { fillComponentTranslations, type ComponentLang } from '../../lib/componentTranslations';
 
 /**
@@ -138,6 +139,8 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
     setImportantLinksOpen(false);
   }, [pathname]);
 
+  useRevealOnScroll(pathname);
+
   // Fill the web components' strings the store's pack lacks from the theme's
   // locale files, each time a pack loads (`subscribe` also runs at once when one already has).
   useEffect(() => {
@@ -155,18 +158,18 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
     (settings?.theme_color_primary as string) ||
     (settings?.primary_color as string) ||
     (settings?.color_primary as string) ||
-    '#76ABAE';
+    '#88472E';
   const secondaryColor =
     (settings?.theme_color_secondary as string) ||
     (settings?.secondary_color as string) ||
     (settings?.color_secondary as string) ||
-    '#303841';
+    '#3D3633';
   const bgColor =
     (settings?.theme_bg_color as string) ||
     (settings?.theme_top_header_bg as string) ||
     (settings?.top_header_bg as string) ||
     (settings?.top_header_color as string) ||
-    '#EFE8DD';
+    '#EEEAE8';
   const topHeaderBg =
     (settings?.theme_top_header_bg as string) ||
     (settings?.top_header_bg as string) ||
@@ -175,18 +178,24 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.style.setProperty('--color-primary', primaryColor);
-    root.style.setProperty('--color-primary-dark', `color-mix(in srgb, ${primaryColor} 82%, black)`);
-    root.style.setProperty('--secondary-color', secondaryColor);
-    root.style.setProperty('--color-secondary', secondaryColor);
-    root.style.setProperty('--title-color', secondaryColor);
-    root.style.setProperty('--color-title', secondaryColor);
-    root.style.setProperty('--main-text-color', secondaryColor);
-    root.style.setProperty('--store-ink', secondaryColor);
-    root.style.setProperty('--top-header-bg', topHeaderBg);
-    root.style.setProperty('--theme-bg-color', bgColor);
-    root.style.setProperty('--store-paper', bgColor);
-    root.style.setProperty('--store-paper-deep', bgColor);
+    root.style.setProperty('--color-primary', primaryColor, 'important');
+    root.style.setProperty('--color-primary-dark', `color-mix(in srgb, ${primaryColor} 82%, black)`, 'important');
+    root.style.setProperty('--secondary-color', secondaryColor, 'important');
+    root.style.setProperty('--color-secondary', secondaryColor, 'important');
+    root.style.setProperty('--title-color', secondaryColor, 'important');
+    root.style.setProperty('--color-title', secondaryColor, 'important');
+    root.style.setProperty('--main-text-color', secondaryColor, 'important');
+    root.style.setProperty('--store-ink', secondaryColor, 'important');
+    root.style.setProperty('--top-header-bg', topHeaderBg, 'important');
+    root.style.setProperty('--theme-bg-color', bgColor, 'important');
+    root.style.setProperty('--store-paper', bgColor, 'important');
+    root.style.setProperty('--store-paper-deep', bgColor, 'important');
+    root.style.setProperty('--atelier-paper', bgColor, 'important');
+    root.style.setProperty('--atelier-ink', secondaryColor, 'important');
+    root.style.setProperty('--atelier-rose', primaryColor, 'important');
+    root.style.setProperty('--atelier-rose-deep', `color-mix(in srgb, ${primaryColor} 82%, black)`, 'important');
+    root.style.setProperty('--atelier-band', `color-mix(in srgb, ${bgColor} 82%, ${secondaryColor})`, 'important');
+    root.style.setProperty('--atelier-line', `color-mix(in srgb, ${bgColor} 78%, ${secondaryColor})`, 'important');
   }, [primaryColor, secondaryColor, topHeaderBg, bgColor]);
 
   return (
@@ -201,7 +210,7 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
           {children}
         </main>
         <Suspense fallback={null}>
-          <Footer />
+          <ThemeFooter />
         </Suspense>
         <MobileBottomBar
           navOpen={navOpen}

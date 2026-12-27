@@ -15,54 +15,30 @@ export interface StoreFeaturesProps {
 
 /** Generic Store service features (Matches generic store-tailwindcss-final). */
 export const StoreFeatures = memo(function StoreFeatures({ data }: StoreFeaturesProps) {
-  const { locale } = useTranslation();
-  const isAr = locale === 'ar';
+  const { t } = useTranslation();
 
-  const defaultFeatures: StoreFeatureItem[] = isAr
-    ? [
-        {
-          title: 'توصيل سريع وآمن',
-          description: 'توصيل مجاني للطلبات المؤهلة',
-          icon: '/images/service/1.png',
-        },
-        {
-          title: 'ضمان استرجاع الأموال',
-          description: 'سياسة إرجاع خلال 15 يوماً',
-          icon: '/images/service/2.png',
-        },
-        {
-          title: 'استبدال واسترجاع سهل',
-          description: 'خدمة سريعة وموثوقة',
-          icon: '/images/service/3.png',
-        },
-        {
-          title: 'دعم فني متميز',
-          description: 'خدمة عملاء على مدار 24 ساعة',
-          icon: '/images/service/4.png',
-        },
-      ]
-    : [
-        {
-          title: 'Fast & Secure Delivery',
-          description: 'Free home delivery',
-          icon: '/images/service/1.png',
-        },
-        {
-          title: 'Money back Guarantee',
-          description: 'With 15-day money policy',
-          icon: '/images/service/2.png',
-        },
-        {
-          title: '24 Hours Return Policy',
-          description: 'Quick return policy',
-          icon: '/images/service/3.png',
-        },
-        {
-          title: 'Quality Support',
-          description: '24/7 live support',
-          icon: '/images/service/4.png',
-        },
-      ];
+  const defaultFeatures: StoreFeatureItem[] = [
+    {
+      title: t('blocks.features.delivery_title', 'Fast & Secure Delivery'),
+      description: t('blocks.features.delivery_description', 'Free home delivery'),
+      icon: '/images/service/1.png',
+    },
+    {
+      title: t('blocks.features.guarantee_title', 'Money back Guarantee'),
+      description: t('blocks.features.guarantee_description', 'With 15-day money policy'),
+      icon: '/images/service/2.png',
+    },
+    {
+      title: t('blocks.features.return_title', '24 Hours Return Policy'),
+      description: t('blocks.features.return_description', 'Quick return policy'),
+      icon: '/images/service/3.png',
+    },
+    {
+      title: t('blocks.features.support_title', 'Quality Support'),
+      description: t('blocks.features.support_description', '24/7 live support'),
+      icon: '/images/service/4.png',
+    },
+  ];
 
   const rawFeatures = data?.features;
   const hasValidFeatures =

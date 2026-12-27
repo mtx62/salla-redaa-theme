@@ -12,6 +12,8 @@ import { PageAdvertisements } from '@salla.sa/twilight-theme-engine/layout';
 import { MapPinIcon, ShoppingBagIcon } from '../icons';
 import { ReferenceIcon } from '../common/ReferenceIcon';
 import { useUser } from '@salla.sa/twilight-theme-engine/hooks/useUser';
+import { useWishlist } from '@salla.sa/twilight-theme-engine/hooks/useWishlist';
+import { AnnouncementMarquee } from './AnnouncementMarquee';
 import { useHydrated } from '../../hooks/useHydrated';
 import { useAppSafeAreaTop } from '../../hooks/useAppSafeAreaTop';
 import { HOME_ROUTE_ID, PRODUCT_ROUTE_ID } from '../../lib/routeIds';
@@ -131,6 +133,9 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
   const navigate = useNavigate();
   const { isLoggedIn } = useUser();
   const { t } = useTranslation();
+  const hydrated = useHydrated();
+  const wishlist = useWishlist();
+  const wishlistCount = hydrated ? wishlist.count : 0;
   const isDefaultLayout = theme?.settings?.header_layout === 'default';
   const stickyEnabled = theme?.settings?.header_is_sticky !== false;
   const [navOpenState, setNavOpenState] = useState(false);
@@ -180,10 +185,19 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
     }
 
     if (!isDefaultLayout) {
-      const onScroll = () => setScrolled(window.scrollY > 4);
+      // Some storefront wrappers scroll `body` instead of the window, so read all
+      // three scroll offsets and capture scroll events from nested containers too.
+      const onScroll = () =>
+        setScrolled(
+          Math.max(
+            window.scrollY || 0,
+            document.documentElement.scrollTop || 0,
+            document.body?.scrollTop || 0
+          ) > 4
+        );
       onScroll();
-      window.addEventListener('scroll', onScroll, { passive: true });
-      return () => window.removeEventListener('scroll', onScroll);
+      window.addEventListener('scroll', onScroll, { passive: true, capture: true });
+      return () => window.removeEventListener('scroll', onScroll, true);
     }
 
     const sentinel = stickySentinelRef.current;
@@ -206,6 +220,8 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
       suppressHydrationWarning
     >
       <HookSlot name="header:start" />
+
+      <AnnouncementMarquee />
 
       <div className="site-header__ad">
         <PageAdvertisements />
@@ -277,6 +293,19 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
               {store?.scope && (
                 <ScopeButton label={store.scope.name || t('blocks.header.branches', 'Branches')} />
               )}
+              <button
+                type="button"
+                className="header-action site-header__wishlist"
+                aria-label={t('blocks.header.wishlist', 'Wishlist')}
+                onClick={() => navigate('/wishlist')}
+              >
+                <ReferenceIcon name="heart" />
+                {wishlistCount > 0 && (
+                  <span className="site-header__wishlist-count" aria-hidden="true">
+                    {wishlistCount}
+                  </span>
+                )}
+              </button>
               <div className="site-header__cart-link" onClickCapture={(event) => {
                 if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
                 event.preventDefault();

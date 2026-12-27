@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { lazy, Suspense, useEffect, useState, type CSSProperties } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import type { ProductCardProps } from '@salla.sa/twilight-theme-engine/product';
 import type { Product, ProductOption } from '@salla.sa/twilight-theme-engine/types';
@@ -34,7 +34,7 @@ export function productFacts(product: Product): string[] {
   const weight = product.weight?.trim();
   if (weight) facts.push(weight);
   for (const option of product.options ?? []) {
-    if (!/^(material|dimensions?|size|الخامة|المادة|المقاس|الأبعاد|الابعاد)$/i.test(option.name.trim())) continue;
+    if (!/^(material|dimensions?|size|\u0627\u0644\u062e\u0627\u0645\u0629|\u0627\u0644\u0645\u0627\u062f\u0629|\u0627\u0644\u0645\u0642\u0627\u0633|\u0627\u0644\u0623\u0628\u0639\u0627\u062f|\u0627\u0644\u0627\u0628\u0639\u0627\u062f)$/i.test(option.name.trim())) continue;
     const values = [...new Set((option.details ?? option.values ?? []).map(value => value.name?.trim()).filter(Boolean))];
     if (values.length) facts.push(`${option.name}: ${values.slice(0, 3).join(' / ')}${values.length > 3 ? '…' : ''}`);
   }
@@ -92,7 +92,6 @@ export function ProductCard({ product, layout = 'vertical', className = '', with
   const { t } = useTranslation();
   const { theme } = useTwilight();
   const compare = useProductCompare();
-  const root = useRef<HTMLElement>(null);
   const [enrich, setEnrich] = useState(false);
   const [quickView, setQuickView] = useState(false);
   const [selection, setSelection] = useState<Record<number, number>>({});
@@ -103,25 +102,20 @@ export function ProductCard({ product, layout = 'vertical', className = '', with
   const choices = cardChoices(current.options);
   const inCompare = compare.products.some((item) => Number(item.id) === Number(product.id));
   useEffect(() => { registerNativeBookingHook(); }, []);
-  useEffect(() => {
-    if (!product.has_options || product.options?.length || !root.current || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { setEnrich(true); observer.disconnect(); }
-    }, { rootMargin: '120px' });
-    observer.observe(root.current);
-    return () => observer.disconnect();
-  }, [product.id, product.has_options, product.options?.length]);
+  // Swatches render from the options Salla already returns with the listing batch.
+  // Never fire one detail request per visible card; enrich only on explicit interaction.
   const openQuickView = () => { setEnrich(true); setQuickView(true); };
   const requiresForm = Boolean(current.has_options || current.options?.length || ['booking', 'donating', 'financial_support', 'group_products'].includes(current.type) || current.can_add_note || current.can_upload_file || current.has_custom_form);
   const status = current.is_out_of_stock && theme?.settings?.notify_when_available_in_card !== false ? 'out-and-notify' : current.status;
   const badge = typeof current.preorder?.label === 'string' ? current.preorder.label : current.promotion_title;
   return <>
-    <article ref={root} className={`gs-card gs-card--${layout} ${className}`} onMouseEnter={() => setEnrich(true)} onFocus={() => setEnrich(true)}>
+    <article className={`gs-card gs-card--${layout} ${current.is_out_of_stock ? 'gs-card--out' : ''} ${className}`} onMouseEnter={() => setEnrich(true)} onFocus={() => setEnrich(true)}>
       <div className="gs-card__image">
         <Link to={product.url} className="gs-card__image-link" aria-label={product.name}>
           <Image src={previewImage || current.image?.url} alt={current.image?.alt || product.name} width={600} height={600} sizes={sizes || '(min-width: 1200px) 320px, (min-width: 640px) 33vw, 50vw'} priority={imagePriority} className="gs-card__photo" />
         </Link>
         {badge && <span className="gs-card__badge">{badge}</span>}
+        {current.is_out_of_stock && <span className="gs-card__stock">{t('pages.products.out_of_stock', 'Out of stock')}</span>}
         {withQuantity && current.quantity != null && current.quantity > 0 && <span className="gs-card__quantity">{t('pages.products.remained', 'Remaining')}: {current.quantity}</span>}
         <div className="gs-card__save"><WishlistAction productId={Number(product.id)} /></div>
         <div className="gs-card__actions">

@@ -161,10 +161,10 @@
     .s-product-card-content-footer { padding-top: 12px; }
     .s-product-card-price,
     .s-product-card-sale-price h4,
-    .s-product-card-starting-price h4 { color: #3d4750 !important; font-weight: 700; }
+    .s-product-card-starting-price h4 { color: var(--secondary-color, #3D3633) !important; font-weight: 700; }
 
     .s-product-card-image {
-      @apply overflow-hidden rounded-[10px] border border-[#eee];
+      @apply overflow-hidden rounded-none border border-[#DAD2CD];
 
       img {
         @apply transition-transform duration-500 ease-in-out;
@@ -172,10 +172,10 @@
     }
 
     .s-product-card-content-title a {
-      color: #3d4750;
+      color: var(--secondary-color, #3D3633);
       transition: color 0.2s ease;
       &:hover {
-        color: var(--color-primary, #6c7fd8);
+        color: var(--color-primary, #88472E);
       }
     }
   }
@@ -209,7 +209,7 @@
       button,
       .s-button-btn,
       .s-button-element {
-        @apply w-9 h-9 min-w-0 m-0 p-0 flex-none inline-flex items-center justify-center rounded-[10px] border border-[#eee] bg-[#f8f8fb] text-[#3d4750] transition-all;
+        @apply w-9 h-9 min-w-0 m-0 p-0 flex-none inline-flex items-center justify-center rounded-none border border-[#DAD2CD] bg-[#F4F0EE] text-[#3D3633] transition-all;
 
         &:hover {
           @apply bg-primary border-primary text-white;
@@ -223,7 +223,7 @@
 
     /* list-card wishlist */
     > .s-button-wrap .s-button-icon {
-      @apply w-9 h-9 min-w-0 m-0 p-0 inline-flex items-center justify-center rounded-[10px] border border-[#eee] bg-[#f8f8fb] text-[#3d4750] transition-all;
+      @apply w-9 h-9 min-w-0 m-0 p-0 inline-flex items-center justify-center rounded-none border border-[#DAD2CD] bg-[#F4F0EE] text-[#3D3633] transition-all;
 
       &:hover {
         @apply bg-primary border-primary text-white;
@@ -236,7 +236,7 @@
 
     /* solid, 10px-rounded add-to-cart (Inspiration: generic-store-astro) */
     .s-button-btn {
-      @apply h-9 bg-primary text-white border-primary rounded-[10px] font-medium transition-all;
+      @apply h-9 bg-primary text-white border-primary rounded-none font-medium transition-all;
 
       &:hover {
         @apply bg-primary-dark border-primary-dark opacity-100 shadow-sm;
@@ -938,7 +938,7 @@ salla-gifting {
 .sticky-product-bar__btn {
   .s-button-btn,
   .s-button-element {
-    border-radius: 10px;
+    border-radius: 0;
   }
 }
 
@@ -947,7 +947,7 @@ salla-gifting {
    property (its own `:host` default is 0.375rem); a value set on the host element
    from out here wins. */
 .s-add-product-button-main .s-add-product-button-mini-checkout {
-  --salla-fast-checkout-button-border-radius: 10px;
+  --salla-fast-checkout-button-border-radius: 0;
 }
 
 /* The deferred loader wraps `salla-add-product-button` in a bare <div> that
@@ -1052,17 +1052,17 @@ salla-gifting {
   .product-gallery {
     width: 100% !important;
     margin-inline: 0;
-    .details-slider .s-slider-container { padding: 15px; border: 1px solid #eee; border-radius: 10px; }
-    .details-slider .swiper-slide { border-radius: 10px; }
-    .s-slider-thumbs img { border: 1px solid #eee; border-radius: 10px; }
+    .details-slider .s-slider-container { padding: 15px; border: 1px solid #DAD2CD; border-radius: 0; }
+    .details-slider .swiper-slide { border-radius: 0; }
+    .s-slider-thumbs img { border: 1px solid #DAD2CD; border-radius: 0; }
     .product-gallery__poster { inset-inline: 16px; top: 16px; }
   }
   &__details { width: 100%; min-width: 0; color: #777; }
-  &__details h1 { color: #3d4750; font-size: 24px; line-height: 1.4; }
+  &__details h1 { color: var(--secondary-color, #3D3633); font-size: 24px; line-height: 1.4; }
   &__details .product__description { color: #777; line-height: 1.8; }
-  &__price { padding-block: 12px; border-bottom: 1px solid #eee; }
-  &__price p { color: #3d4750; font-size: 24px; }
-  .store-product__details .s-quantity-input-container { border-radius: 10px; border-color: #eee; }
+  &__price { padding-block: 12px; border-bottom: 1px solid #DAD2CD; }
+  &__price p { color: var(--secondary-color, #3D3633); font-size: 24px; }
+  .store-product__details .s-quantity-input-container { border-radius: 0; border-color: #DAD2CD; }
   .store-product__details .s-quantity-input-button { border-radius: 6px; }
 }
 @media (max-width: 1023px) {

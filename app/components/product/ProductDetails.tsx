@@ -13,6 +13,7 @@ import { useHydrated } from '../../hooks/useHydrated';
 import { useMobileViewport } from '../../hooks/useMobileViewport';
 import { ProductMetadata } from './ProductMetadata';
 import { ProductWishlistButton } from './ProductWishlistButton';
+import { DiscountCountdown } from './ProductExtras';
 
 interface ProductDetailsProps {
   product: Product;
@@ -64,7 +65,8 @@ export function ProductDetails({
 
       <div className="mb-2.5 flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl md:text-2xl leading-10 font-bold text-gray-800">{product.name}</h1>
+          <p className="editorial-product-issue">{t('product.issue', 'From the first issue')}</p>
+          <h1 className="text-xl md:text-2xl leading-10 font-bold text-gray-800 editorial-product-name">{product.name}</h1>
           {product.subtitle && (
             <h2 className="product-entry__sub-title text-sm text-gray-500 leading-6 font-normal">
               {product.subtitle}
@@ -93,6 +95,7 @@ export function ProductDetails({
       )}
 
       <ProductPrice product={product} />
+      <DiscountCountdown discountEnds={product.discount_ends} />
 
       <ProductDescription product={product} />
 

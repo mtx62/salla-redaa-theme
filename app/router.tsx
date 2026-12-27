@@ -21,6 +21,16 @@ import {
   SliderProductsWithHeader,
   EnhancedSquareBanners,
   StoreFeatures,
+  AtelierCover,
+  LookTable,
+  Lookbook,
+  SeasonalCollections,
+  ReelsShowcase,
+  LimitedOffer,
+  CouponBand,
+  ImageBanner,
+  MarqueeStrip,
+  Newsletter,
 } from './components/home';
 import { Blog } from './components/home/Blog';
 import {
@@ -81,6 +91,26 @@ registerHomeComponents({
   'store-features': StoreFeatures,
   'home.store-features': StoreFeatures,
   blog: Blog,
+  'atelier-cover': AtelierCover,
+  'look-table': LookTable,
+  lookbook: Lookbook,
+  'seasonal-collections': SeasonalCollections,
+  'reels-showcase': ReelsShowcase,
+  'limited-offer': LimitedOffer,
+  'home.atelier-cover': AtelierCover,
+  'home.look-table': LookTable,
+  'home.lookbook': Lookbook,
+  'home.seasonal-collections': SeasonalCollections,
+  'home.reels-showcase': ReelsShowcase,
+  'home.limited-offer': LimitedOffer,
+  'coupon-band': CouponBand,
+  'image-banner': ImageBanner,
+  'marquee-strip': MarqueeStrip,
+  newsletter: Newsletter,
+  'home.coupon-band': CouponBand,
+  'home.image-banner': ImageBanner,
+  'home.marquee-strip': MarqueeStrip,
+  'home.newsletter': Newsletter,
 });
 
 // Wrapper `<section>` classes for `featured-products` — the engine only styles
@@ -142,6 +172,52 @@ registerHomeComponentConfig({
     placeholder: <SliderSkeleton />,
     className: (data) =>
       `s-block s-block--photos-slider-with-text${data.in_container ? ' s-block--photos-slider-with-text-boxed' : ''}`,
+  },
+  'atelier-cover': {
+    height: 'clamp(560px, 74vw, 900px)',
+    placeholder: <SliderSkeleton />,
+    className: 's-block s-block--atelier-cover s-block--full-bg',
+  },
+  'look-table': {
+    height: 'clamp(520px, 55vw, 760px)',
+    placeholder: <SliderSkeleton />,
+    className: 's-block s-block--look-table',
+  },
+  lookbook: {
+    height: 'clamp(520px, 62vw, 780px)',
+    placeholder: <SliderSkeleton />,
+    className: 's-block s-block--lookbook',
+  },
+  'seasonal-collections': {
+    height: 'clamp(520px, 55vw, 760px)',
+    placeholder: <SliderSkeleton />,
+    className: 's-block s-block--seasonal-collections',
+  },
+  'reels-showcase': {
+    height: 'clamp(460px, 46vw, 620px)',
+    placeholder: <SliderSkeleton />,
+    className: 's-block s-block--reels-showcase',
+  },
+  'limited-offer': {
+    height: 'clamp(480px, 52vw, 700px)',
+    placeholder: <SliderSkeleton />,
+    className: 's-block s-block--limited-offer s-block--full-bg',
+  },
+  'coupon-band': {
+    height: 'clamp(180px, 20vw, 240px)',
+    className: 's-block s-block--coupon-band',
+  },
+  'image-banner': {
+    height: 'clamp(320px, 42vw, 560px)',
+    className: 's-block s-block--image-banner',
+  },
+  'marquee-strip': {
+    height: 'clamp(96px, 12vw, 160px)',
+    className: 's-block s-block--marquee-strip',
+  },
+  newsletter: {
+    height: 'clamp(300px, 34vw, 440px)',
+    className: 's-block s-block--newsletter',
   },
 });
 

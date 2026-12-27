@@ -1,32 +1,65 @@
 import { memo } from 'react';
-import type { ComponentProps } from 'react';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
+import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
+import { scalar } from '../../lib/blockData';
+import { HookSlot } from '@salla.sa/twilight-theme-engine/hooks';
 import { SallaSocial } from '@salla.sa/twilight-components-react/social';
 import { SallaMenu } from '@salla.sa/twilight-components-react/menu';
 import { SallaPayments } from '@salla.sa/twilight-components-react/payments';
 import { SallaTrustBadges } from '@salla.sa/twilight-components-react/trust-badges';
-import { ArrowLeftIcon } from '../icons';
-import { ReferenceIcon } from '../common';
-
-function SafeLink({ to, href, ...props }: { to?: string; href?: string } & ComponentProps<'a'>) {
-  return <a href={to || href || '/'} {...props} />;
-}
-
-// Polyfill minimal IntersectionObserver for jsdom test environments
-if (typeof window !== 'undefined' && typeof window.IntersectionObserver === 'undefined') {
-  (window as unknown as { IntersectionObserver: unknown }).IntersectionObserver = class {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-  };
-}
 
 /** Saudi Business Center (SBC) logo URL */
 const SBC_ICON_URL = 'https://cdn.salla.network/images/sbc.png?v=2.0.5';
 /** Salla Value Added Tax (VAT) badge URL */
 const TAX_ICON_URL =
   'https://cdn.salla.network/cdn-cgi/image/fit=scale-down,width=70,height=70,onerror=redirect,format=auto/images/tax.png?v=2.0.5';
+
+type PolicyLink = { href: string; label?: string; key?: string };
+
+const defaultPolicyLinks: PolicyLink[] = [
+  { href: '/pages/privacy-policy', key: 'privacy' },
+  { href: '/pages/terms-and-conditions', key: 'terms' },
+  { href: '/pages/refund-policy', key: 'refund' },
+  { href: '/pages/faq', key: 'faq' },
+];
+
+const asRecord = (value: unknown): Record<string, unknown> | undefined =>
+  value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : undefined;
+
+/** Resolve the merchant-picked policy links setting into hrefs/labels. */
+function resolvePolicyLinks(raw: unknown): PolicyLink[] {
+  if (raw === undefined || raw === null) return defaultPolicyLinks;
+  const container = asRecord(raw);
+  const list = Array.isArray(raw)
+    ? raw
+    : container && Array.isArray(container.source_value)
+      ? (container.source_value as unknown[])
+      : container && (container.value || container.key || container.url)
+        ? [container]
+        : [];
+  const resolved: (PolicyLink | null)[] = list.map((entry) => {
+      const item = asRecord(entry);
+      const inner = asRecord(item?.value) ?? asRecord(item?.key) ?? asRecord(item?.url);
+      const href =
+        scalar(item?.url) ||
+        scalar(inner?.url) ||
+        scalar(inner?.href) ||
+        scalar(item?.value) ||
+        scalar(item?.key);
+      if (!href) return null;
+      const label =
+        scalar(item?.label) ||
+        scalar(inner?.label) ||
+        scalar(inner?.name) ||
+        scalar(inner?.title) ||
+        undefined;
+      const key = scalar(item?.key);
+      const target = href.startsWith('http') || href.startsWith('/') ? href : `/pages/${href}`;
+      return { href: target, label, key };
+    });
+  return resolved.filter((link): link is PolicyLink => Boolean(link));
+}
 
 function useSafeTwilight() {
   try {
@@ -37,21 +70,14 @@ function useSafeTwilight() {
 }
 
 /**
- * Modern floating island footer card inspired by docs/inspiration/footer.png
- *
- * 4 Distinct Columns inside the rounded white card:
- *  1. Brand Logo + Bio/Description + 4 Circular Peach Social Icons
- *  2. Navigation Links (Home, Categories, About Us, Services, Blog)
- *  3. Quick Links (dynamic Salla menu / policy links)
- *  4. Open Hours (Clock badge + "7 AM - 5 PM, Mon - Sat" + support note + contacts/SBC)
- *
- * Outside the card on the cream paper background:
- *  - Centered Copyright + Salla Payment badges + Scroll to top button.
+ * Storefront footer — centered About block with social row, three link
+ * columns (footer menu, policies, contacts) and a bottom bar with payments.
+ * All merchant data (description, contacts, certificate, tax, menu, social,
+ * trust badges, apps) stays intact; apps render through installed widgets.
  */
 export const ThemeFooter = memo(function ThemeFooter() {
   const { store, theme } = useSafeTwilight();
-  const { t, locale } = useTranslation();
-  const isAr = locale === 'ar';
+  const { t } = useTranslation();
   const year = new Date().getFullYear();
   const isDark = !!theme?.settings?.footer_is_dark;
 
@@ -60,249 +86,170 @@ export const ThemeFooter = memo(function ThemeFooter() {
   const taxCertificate = store?.settings?.tax?.certificate;
   const phone = store?.contacts?.phone;
   const email = store?.contacts?.email;
-
-  const cleanDescription = store?.description
-    ? store.description.replace(/<[^>]+>/g, '').trim()
-    : '';
-
-  const scrollToTop = () => {
-    if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
+  const description = store?.description || '';
+  const settings = theme?.settings as Record<string, unknown> | undefined;
+  const policyLinks = resolvePolicyLinks(settings?.footer_policy_links);
 
   return (
     <footer
-      className={`store-footer generic-store-footer relative pt-6 pb-12 ${
-        isDark ? 'footer-is-dark' : ''
-      }`}
+      className={`store-footer generic-store-footer${isDark ? ' footer-is-dark' : ''}`}
       suppressHydrationWarning
     >
+      <HookSlot name="footer:start" />
 
-      <div className="container">
-        {/* Floating Island Card inspired by footer.png */}
-        <div className="store-footer__floating-card bg-white rounded-[28px] lg:rounded-[32px] border border-[#dfcfbc]/70 shadow-[0_16px_45px_rgba(73,48,57,0.07)] p-8 sm:p-10 lg:p-12 transition-shadow duration-300 hover:shadow-[0_20px_50px_rgba(73,48,57,0.1)]">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
-            {/* Column 1: Brand & Social */}
-            <div className="store-footer__brand flex flex-col justify-between">
-              <div>
-                <SafeLink to="/" className="inline-flex items-center gap-2 mb-4">
-                  <img
-                    src={
-                      (theme?.settings as Record<string, unknown> | undefined)?.header_custom_logo as string ||
-                      store?.logo ||
-                      '/images/logo.png'
-                    }
-                    alt={`${store?.name || 'Store'} logo`}
-                    width={140}
-                    height={48}
-                    className="h-10 w-auto object-contain"
-                  />
-                  <span className="sr-only">{store?.name || 'Store'}</span>
-                </SafeLink>
-                <p className="text-sm text-[var(--store-muted)] leading-relaxed mb-6">
-                  {cleanDescription ||
-                    (isAr
-                      ? 'متجركم المفضل لتجربة تسوق راقية مع تشكيلة مختارة من أفضل المنتجات بجودة استثنائية وخدمة عملاء متفانية.'
-                      : 'Your curated shopping destination offering premium quality collections, distinctive designs, and exceptional customer support.')}
-                </p>
-              </div>
+      <div className="container store-footer__inner">
+        <div className="store-footer__about">
+          <h2 className="store-footer__about-title">
+            {t('blocks.footer.about', 'About Us')}
+          </h2>
+          {description && (
+            <div
+              className="store-footer__about-desc"
+              // Merchant-authored HTML, mirrors the Twig theme's `store.description|raw`.
+              dangerouslySetInnerHTML={{ __html: description }}
+            />
+          )}
+          <div className="store-footer__social">
+            <SallaSocial className="store-footer__social-links" />
+          </div>
+        </div>
 
-              {/* 4 Circular Peach Social Icons from footer.png */}
-              <div className="store-footer__social-wrapper pt-2">
-                <SallaSocial className="store-footer__social-links flex items-center gap-2.5" />
-              </div>
-            </div>
+        <div className="store-footer__columns">
+          <div className="store-footer__col">
+            <h3 className="store-footer__col-title">
+              {t('blocks.footer.quick_links', 'Quick Links')}
+            </h3>
+            <SallaMenu
+              source="footer"
+              className="store-footer__menu store-footer__menu--stacked"
+              suppressHydrationWarning
+            />
+          </div>
 
-            {/* Column 2: Navigation Links */}
-            <div className="store-footer__nav-col">
-              <h3 className="text-base font-bold text-[var(--store-ink)] mb-4 lg:mb-5">
-                {isAr ? 'التنقل' : 'Navigation'}
+          {policyLinks.length > 0 && (
+            <div className="store-footer__col">
+              <h3 className="store-footer__col-title">
+                {t('blocks.footer.customer_service', 'Customer Service')}
               </h3>
-              <ul className="space-y-3 text-sm text-[var(--store-muted)]">
-                <li>
-                  <SafeLink
-                    to="/"
-                    className="hover:text-[var(--color-primary)] hover:translate-x-1 rtl:hover:-translate-x-1 inline-block transition-all"
-                  >
-                    {isAr ? 'الرئيسية' : 'Home'}
-                  </SafeLink>
-                </li>
-                <li>
-                  <SafeLink
-                    to="/"
-                    className="hover:text-[var(--color-primary)] hover:translate-x-1 rtl:hover:-translate-x-1 inline-block transition-all"
-                  >
-                    {isAr ? 'الأقسام والمنتجات' : 'Products & Pages'}
-                  </SafeLink>
-                </li>
-                <li>
-                  <SafeLink
-                    to="/testimonials"
-                    className="hover:text-[var(--color-primary)] hover:translate-x-1 rtl:hover:-translate-x-1 inline-block transition-all"
-                  >
-                    {isAr ? 'آراء العملاء' : 'Testimonials'}
-                  </SafeLink>
-                </li>
-                <li>
-                  <SafeLink
-                    to="/blog"
-                    className="hover:text-[var(--color-primary)] hover:translate-x-1 rtl:hover:-translate-x-1 inline-block transition-all"
-                  >
-                    {isAr ? 'المدونة والأخبار' : 'Blog & News'}
-                  </SafeLink>
-                </li>
+              <ul className="store-footer__list">
+                {policyLinks.map((link, index) => {
+                  const fallback =
+                    link.key === 'privacy'
+                      ? 'Privacy Policy'
+                      : link.key === 'terms'
+                        ? 'Terms & Conditions'
+                        : link.key === 'refund'
+                          ? 'Refund Policy'
+                          : link.key === 'faq'
+                            ? 'FAQ'
+                            : link.href;
+                  const label = link.label || (link.key ? t(`blocks.footer.${link.key}`, fallback) : fallback);
+                  const external = link.href.startsWith('http');
+                  return (
+                    // Policy rows can repeat in merchant data; index keeps keys unique.
+                    // react-doctor-disable-next-line react-doctor/no-array-index-as-key
+                    <li key={`${index}-${link.href}`}>
+                      {external ? (
+                        <a href={link.href} className="store-footer__link" target="_blank" rel="noopener noreferrer">
+                          {label}
+                        </a>
+                      ) : (
+                        <Link to={link.href} className="store-footer__link">
+                          {label}
+                        </Link>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
+          )}
 
-            {/* Column 3: Quick Links */}
-            <div className="store-footer__links-col">
-              <h3 className="text-base font-bold text-[var(--store-ink)] mb-4 lg:mb-5">
-                {isAr ? 'روابط سريعة' : 'Quick Link'}
-              </h3>
-              <div className="store-footer__menu-wrap mb-3">
-                <SallaMenu source="footer" className="store-footer__menu store-footer__menu--stacked" />
-              </div>
-              <ul className="space-y-3 text-sm text-[var(--store-muted)]">
+          <div className="store-footer__col store-footer__col--contact">
+            <h3 className="store-footer__col-title">
+              {t('blocks.footer.contact_us', 'Contact Us')}
+            </h3>
+            <ul className="store-footer__list">
+              {phone && (
                 <li>
-                  <SafeLink
-                    to="/pages/privacy-policy"
-                    className="hover:text-[var(--color-primary)] hover:translate-x-1 rtl:hover:-translate-x-1 inline-block transition-all"
-                  >
-                    {isAr ? 'سياسة الخصوصية' : 'Privacy Policy'}
-                  </SafeLink>
+                  <a href={`tel:${phone}`} className="store-footer__link" dir="ltr">
+                    {phone}
+                  </a>
                 </li>
+              )}
+              {email && (
                 <li>
-                  <SafeLink
-                    to="/pages/terms-and-conditions"
-                    className="hover:text-[var(--color-primary)] hover:translate-x-1 rtl:hover:-translate-x-1 inline-block transition-all"
-                  >
-                    {isAr ? 'الشروط والأحكام' : 'Terms & Conditions'}
-                  </SafeLink>
+                  <a href={`mailto:${email}`} className="store-footer__link">
+                    {email}
+                  </a>
                 </li>
+              )}
+              {store?.url && (
                 <li>
-                  <SafeLink
-                    to="/pages/refund-policy"
-                    className="hover:text-[var(--color-primary)] hover:translate-x-1 rtl:hover:-translate-x-1 inline-block transition-all"
-                  >
-                    {isAr ? 'سياسة الاستبدال والاسترجاع' : 'Refund Policy'}
-                  </SafeLink>
+                  <a href={store.url} className="store-footer__link" dir="ltr">
+                    {store.url.replace(/^https?:\/\//, '')}
+                  </a>
                 </li>
-                <li>
-                  <SafeLink
-                    to="/pages/faq"
-                    className="hover:text-[var(--color-primary)] hover:translate-x-1 rtl:hover:-translate-x-1 inline-block transition-all"
-                  >
-                    {isAr ? 'الأسئلة الشائعة' : 'FAQ'}
-                  </SafeLink>
-                </li>
-              </ul>
-            </div>
+              )}
+            </ul>
 
-            {/* Column 4: Customer Support & Contacts */}
-            <div className="store-footer__hours-col flex flex-col justify-between">
-              <div>
-                <h3 className="text-base font-bold text-[var(--store-ink)] mb-4 lg:mb-5">
-                  {isAr ? 'خدمة العملاء' : 'Customer Support'}
-                </h3>
-
-                <p className="text-xs text-[var(--store-muted)] leading-relaxed mb-4">
-                  {isAr
-                    ? 'فريق الدعم الفني متواجد لمساعدتكم والإجابة على كافة استفساراتكم.'
-                    : 'Our customer support team is available to assist you with any questions.'}
-                </p>
-
-                {/* Store contacts */}
-                {(phone || email) && (
-                  <div className="space-y-2 text-xs text-[var(--store-muted)] mb-4">
-                    {phone && (
-                      <a
-                        href={`tel:${phone}`}
-                        className="flex items-center gap-2 hover:text-[var(--color-primary)] transition-colors"
-                      >
-                        <ReferenceIcon name="phone-call" className="text-[var(--color-primary)] text-sm" />
-                        <span dir="ltr" className="unicode font-medium">{phone}</span>
-                      </a>
-                    )}
-                    {email && (
-                      <a
-                        href={`mailto:${email}`}
-                        className="flex items-center gap-2 hover:text-[var(--color-primary)] transition-colors"
-                      >
-                        <ReferenceIcon name="envelope" className="text-[var(--color-primary)] text-sm" />
-                        <span className="font-medium">{email}</span>
-                      </a>
-                    )}
-                  </div>
-                )}
-              </div>
-
-              {/* Saudi Business Center & Tax Badges */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+            {(sbcId || taxNumber) && (
+              <div className="store-footer__badges">
                 {sbcId && (
                   <a
                     href={`https://eauthenticate.saudibusiness.gov.sa/certificate-details/${encodeURIComponent(sbcId)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs text-[var(--store-muted)] hover:opacity-80 transition-opacity"
-                    title={isAr ? 'موثق في منصة الأعمال' : 'Trusted by SBC'}
+                    data-testid="store-footer-sbc"
+                    className="store-footer__sbc"
                   >
-                    <img src={SBC_ICON_URL} alt="SBC" width={38} height={26} className="h-6 w-auto" />
-                    <span className="font-medium text-[11px]">{isAr ? 'منصة الأعمال' : 'SBC'}</span>
+                    <img src={SBC_ICON_URL} alt="SBC" width={56} height={40} loading="lazy" decoding="async" />
+                    <span>
+                      <span className="store-footer__badge-muted">
+                        {t('blocks.footer.sbc_trusted_by', 'Trusted by')}
+                      </span>
+                      <b>{t('blocks.footer.sbc_platform', 'Business Platform')}</b>
+                    </span>
                   </a>
                 )}
                 {taxNumber && (
-                  <div className="inline-flex items-center gap-1.5 text-xs text-[var(--store-muted)]">
-                    <img src={TAX_ICON_URL} alt="VAT" width={26} height={26} className="h-6 w-auto" />
-                    {taxCertificate ? (
-                      <a
-                        href={taxCertificate}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-medium text-[11px] underline hover:text-[var(--color-primary)]"
-                      >
-                        {isAr ? 'شهادة الضريبة' : 'VAT Certificate'}
-                      </a>
-                    ) : (
-                      <span className="font-medium text-[11px]">{taxNumber}</span>
-                    )}
+                  <div className="store-footer__tax" data-testid="store-footer-tax">
+                    <img src={TAX_ICON_URL} alt="VAT" width={40} height={50} loading="lazy" decoding="async" />
+                    <span>
+                      <span className="store-footer__badge-muted">
+                        {t('common.elements.tax_number', 'Tax Number')}
+                      </span>
+                      {taxCertificate ? (
+                        <a href={taxCertificate} target="_blank" rel="noopener noreferrer">
+                          {taxNumber}
+                        </a>
+                      ) : (
+                        <b>{taxNumber}</b>
+                      )}
+                    </span>
                   </div>
                 )}
-                <SallaTrustBadges />
               </div>
-            </div>
+            )}
+            <SallaTrustBadges />
           </div>
         </div>
 
-        {/* Bottom Strip Outside Card on Cream Background (from footer.png) */}
-        <div className="store-footer__bottom-strip flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 text-center sm:text-start text-xs text-[var(--store-muted)]">
+        <div className="store-footer__bottom">
           <div className="store-footer__copyright">
             © {year}{' '}
-            <SafeLink to="/" className="font-semibold text-[var(--store-ink)] hover:text-[var(--color-primary)]">
+            <a href="/" className="store-footer__brand-link">
               {store?.name || 'Store'}
-            </SafeLink>
-            . {t('blocks.footer.copyright', isAr ? 'جميع الحقوق محفوظة' : 'All rights reserved')}.
+            </a>
+            . {t('blocks.footer.copyright', 'All rights reserved')}.
           </div>
-
-          <div className="store-footer__payments-wrap flex items-center justify-center">
+          <div className="store-footer__payments">
             <SallaPayments />
-          </div>
-
-          <div className="store-footer__scroll-top-wrapper">
-            <button
-              type="button"
-              onClick={scrollToTop}
-              className="store-footer__scroll-top flex items-center gap-1.5 py-1.5 px-3 rounded-full border border-[var(--store-line)] bg-white text-[var(--store-muted)] hover:text-[var(--color-primary)] hover:border-[var(--color-primary)] transition-all shadow-sm"
-              aria-label={t('blocks.footer.scroll_to_top', isAr ? 'العودة للأعلى' : 'Back to top')}
-            >
-              <span>{t('blocks.footer.scroll_to_top', isAr ? 'العودة للأعلى' : 'Back to top')}</span>
-              <span className="inline-block -rotate-90">
-                <ArrowLeftIcon className="w-3 h-3" />
-              </span>
-            </button>
           </div>
         </div>
       </div>
+
+      <HookSlot name="footer:end" />
     </footer>
   );
 });

@@ -17,6 +17,7 @@ vi.mock('../../../app/components/common/BlockHookSlot', () => ({ BlockHookSlot: 
 vi.mock('../../../app/components/home/ProductsSlider', () => ({ ProductsSlider: () => null }));
 vi.mock('../../../app/components/product/ProductGallery', () => ({ ProductGallery: () => null }));
 vi.mock('../../../app/components/product/ProductDetails', () => ({ ProductDetails: ({ product }: { product: Product }) => <div data-testid="details">{product.price} {product.is_out_of_stock ? 'Unavailable' : 'Available'}</div> }));
+vi.mock('../../../app/components/product/CompleteTheLook', () => ({ CompleteTheLook: () => null }));
 vi.mock('../../../app/components/product/AddToCartForm', () => ({ AddToCartForm: ({ product }: { product: Product }) => <div data-testid="purchase-form">{product.price}</div> }));
 
 describe('ProductPage live variant', () => {

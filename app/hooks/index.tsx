@@ -2,8 +2,21 @@ import { hookRegistry, HookName, type HookContext } from '@salla.sa/twilight-the
 import type { Product } from '@salla.sa/twilight-theme-engine/types';
 import { AddProductToast } from '../components/cart';
 import { DigitalFilesSettings } from '../components/product';
+import { BackToTop } from '../components/common/BackToTop';
 
 export function registerThemeHooks() {
+  // Floating back-to-top control at body:end (merchant can switch it off).
+  hookRegistry.register(
+    HookName.BODY_END,
+    (context: HookContext) => {
+      const { twilight } = context;
+      const settings = twilight?.theme?.settings as Record<string, unknown> | undefined;
+      if (settings?.back_to_top_enabled === false) return null;
+      return <BackToTop />;
+    },
+    40
+  );
+
   // Register AddProductToast at body:end hook slot. Default on (twilight.json
   // ships the setting `"value": true`); only an explicit `false` turns it off.
   hookRegistry.register(

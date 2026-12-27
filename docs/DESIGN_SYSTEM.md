@@ -50,3 +50,68 @@ Use flowing shallow wave transitions at hero, testimonial and light-footer bound
 Submenus, account menus, dialog shells, quick view/comparison, bottom sheets and the navigation drawer use the same warm paper, ink text, warm borders and accent focus states. Panel radius is 8px and shadow is --store-panel-shadow. See [UI_DECISIONS.md](UI_DECISIONS.md) for explicit user decisions, especially the prohibition on restoring category selection inside search and the shared header icon geometry.
 
 The 2026-10-31 header.png/footer.png experiment was rejected by the user and reverted. Keep the established header and footer described above.
+
+## Atelier issue identity
+
+The marketplace asked for a niche, an authored visual language and real merchant value. The theme now behaves like a shoppable fashion magazine issue («العدد»): warm sand paper, cocoa and terracotta, with a folio rhythm and cinematic portrait photography instead of a generic storefront. The language follows the calm, image-led fashion reference the merchant asked for without copying it. `app/styles/04-components/editorial-identity.scss` owns this layer and loads last in the main, critical and product-critical stylesheets.
+
+| Token | Value | Purpose |
+| --- | --- | --- |
+| `--atelier-paper` | `#f5eee2` | Page and cover surface |
+| `--atelier-bone` | `#faf4e9` | Raised paper, print frame |
+| `--atelier-velvet` | `#5b3528` | Look table panel, dark editorial bands |
+| `--atelier-velvet-deep` | `#42251c` | Hover and shadow on velvet |
+| `--atelier-ink` | `#3a2e28` | Headings and primary text |
+| `--atelier-muted` | `#8a7466` | Supporting copy and folio meta |
+| `--atelier-rose` | `#ad5427` | Sale price, active line, key action (terracotta) |
+| `--atelier-rose-deep` | `#8f421c` | Pressed and hover terracotta |
+| `--atelier-honey` | `#d99a3d` | Countdown and look-table numbers (ochre) |
+| `--atelier-line` | `#ddc9ae` | Paper rules and catalogue divider |
+| `--atelier-velvet-line` | `#7a5140` | Rules inside cocoa panels |
+| `--atelier-display` | Aref Ruqaa | Arabic display face |
+| `--atelier-display-en` | Marcellus | Latin display face |
+| `--atelier-body` | IBM Plex Sans Arabic | Body and labels at 16px |
+| `--atelier-gap` | `clamp(16px, 2.4vw, 32px)` | Section and column rhythm |
+| `--atelier-radius` | `4px` | Shared print-like corner |
+
+Rules for this layer:
+
+- Every colour and font is token-only. No literal palette value lives outside the token block. Body copy never drops below 16px; display faces are used for headings and figures, never for labels or controls.
+- The cover is a magazine spread: issue line, one display headline, one sentence, actions, framed portrait print and a folio. The headline comes before the image on mobile. The cover is the only block with a full-bleed masthead.
+- The look table is the signature: a velvet panel of numbered rows, each with image, name and live price, a honey running total and one add-all action. It uses the Salla cart API per row and reports adding, done and failure states without disabling the page.
+- Seasonal collections use underline tabs with a rose active rule, not pills. Lookbook, reels, limited offer, coupon ticket, price clock and complete-the-look keep their interaction model from the previous layer, restyled in atelier tokens.
+- Product pages carry a folio line above a display product name, rose sale price, thread countdown, coupon «بطاقة العدد», and a compact complete-the-look table.
+- The catalogue keeps `--store-catalog-cols` for 3/4/5 desktop columns and stays two columns on mobile. Out-of-stock cards desaturate the photo and expose a stock pill while retaining swatches and notify-when-available.
+- Motion uses `transform` and `opacity` only. Every interactive element has an instant `:focus-visible` ring. Reduced motion removes reveals and hover playback. Grid tracks that carry images use `minmax(0, 1fr)`.
+
+## Khadija flat editorial layer — 2026-12-16
+
+The storefront was re-skinned to match the reference fashion store layout while keeping the theme's own fonts (Aref Ruqaa Arabic display, Marcellus Latin display, IBM Plex Sans Arabic body; Dubai fallback). No reference assets are copied; the damask tile is drawn locally at `public/images/patterns/damask.svg`.
+
+### Palette tokens
+
+| Token | Value | Role |
+| --- | --- | --- |
+| `--atelier-paper` | `#EEEAE8` | Page and header background |
+| `--atelier-bone` | `#F4F0EE` | Cards, labels, inset panels |
+| `--atelier-band` | `#D9CFC9` | Marquee, testimonials and newsletter bands |
+| `--atelier-ink` | `#3D3633` | Headings and primary text |
+| `--atelier-muted` | `#736C69` | Secondary copy |
+| `--atelier-rose` | `#88472E` | Accent, links, buttons, announcement bar |
+| `--atelier-rose-deep` | `#6E3823` | Accent hover / deep accent |
+| `--atelier-line` | `#DAD2CD` | Dividers and borders |
+| `--atelier-radius` | `0px` | Flat corners throughout |
+
+### Layer and blocks
+
+`app/styles/04-components/khadija.scss` is imported last in `app.scss`, `critical.scss` and `critical-product.scss`. It maps existing markup to the reference layout: 35px announcement marquee, 81px translucent sticky header with centered display wordmark and flat line icons, full-bleed hero with centered white display title, limited-offer banner (optional `banner_only`), portrait category tiles, two-column image banners, 3-column centered product cards with hover actions and SOLD OUT badge, coupon band, two-button image banner, 50/50 lookbook, marquee strip, three-column blog cards, banded testimonials, 4-column photo grid, 3+2 store features with thin dividers, damask newsletter inset, centered About footer with three columns and bottom bar, and round back-to-top control.
+
+New home blocks: `home.coupon-band`, `home.image-banner`, `home.marquee-strip`, `home.newsletter`. Header setting `announcement_enabled` (default on) and `announcement_text` (`|`-separated). Footer uses `ThemeFooter` with preserved merchant data, Salla footer menu, social, trust, tax and payments.
+
+### Merchant settings wiring
+
+- Colors: `--atelier-paper`, `--atelier-bone`, `--atelier-band`, `--atelier-ink`, `--atelier-muted`, `--atelier-rose`, `--atelier-rose-deep`, `--atelier-line` derive from `theme_color_primary`, `theme_color_secondary` and `theme_bg_color` (with `#EEEAE8 / #F4F0EE / #3D3633 / #736C69 / #88472E / #6E3823 / #D9CFC9 / #DAD2CD` fallbacks). `ThemeLayout` writes the same variables at runtime.
+- Fonts: `public/fonts/dubai.css` no longer overrides `--font-main`/`--font-ar`; the body face is IBM Plex Sans Arabic with Dubai kept only as fallback.
+- New blocks are merchant-addable from the Salla editor: `home.coupon-band`, `home.image-banner` (URLs use the shared variable-list picker), `home.marquee-strip` (repeatable phrases collection + fallback text) and `home.newsletter`.
+- Theme settings: `announcement_enabled` / `announcement_text`, `coupon_code` / `coupon_description`, `back_to_top_enabled` (default on), `footer_policy_links` (pages or custom URLs, hides the column when cleared), `footer_is_dark`.
+- Hero height has one source of truth: `--store-hero-height` in `khadija.scss` (`clamp(560px, 78vw, 900px)` desktop, `clamp(440px, 128vw, 560px)` mobile).

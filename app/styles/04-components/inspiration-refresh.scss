@@ -1,17 +1,16 @@
 /* October image references: cream/orange editorial storefront + soft organic forms.
    Merchant brand colors continue to come from the public theme settings. */
 :root {
-  --store-paper: var(--top-header-bg, #EFE8DD);
-  --store-paper-deep: var(--top-header-bg, #EFE8DD);
-  --store-peach: color-mix(in srgb, var(--color-primary, #76ABAE) 15%, #ffffff);
-  --store-ink: var(--secondary-color, var(--color-secondary, #303841));
-  --store-muted: color-mix(in srgb, var(--secondary-color, #303841) 60%, transparent);
-  --store-line: color-mix(in srgb, var(--secondary-color, #303841) 15%, transparent);
-  --store-hero-height: 660px;
+  --store-paper: var(--top-header-bg, #EEEAE8);
+  --store-paper-deep: #E6E0DD;
+  --store-peach: #D9CFC9;
+  --store-ink: var(--secondary-color, #3D3633);
+  --store-muted: #736C69;
+  --store-line: #DAD2CD;
   --store-control-size: 44px;
   --store-control-icon: 22px;
-  --store-panel-radius: 8px;
-  --store-panel-shadow: 0 12px 36px color-mix(in srgb, var(--secondary-color, #303841) 12%, transparent);
+  --store-panel-radius: 0px;
+  --store-panel-shadow: 0 18px 48px color-mix(in srgb, #3D3633 14%, transparent);
   --store-wave-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 180' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0 72C180 4 300 138 540 70S900 4 1080 65S1260 122 1440 50V180H0Z'/%3E%3C/svg%3E");
 }
 
@@ -30,7 +29,7 @@ body .app-inner {
 .s-block__title,
 .store-hero h2,
 .product-title {
-  color: var(--secondary-color, var(--title-color, #303841));
+  color: var(--secondary-color, var(--title-color, #3D3633));
   text-wrap: balance;
 }
 
@@ -40,12 +39,12 @@ body .app-inner {
 salla-button[color="dark"],
 .store-hero__cta--secondary,
 .product-card__btn-secondary {
-  background: var(--secondary-color, #303841) !important;
+  background: var(--secondary-color, #3D3633) !important;
   color: #ffffff !important;
-  border-color: var(--secondary-color, #303841) !important;
+  border-color: var(--secondary-color, #3D3633) !important;
 
   &:hover {
-    background: color-mix(in srgb, var(--secondary-color, #303841) 85%, black) !important;
+    background: color-mix(in srgb, var(--secondary-color, #3D3633) 85%, black) !important;
   }
 }
 body .app-inner .s-block--enhanced-slider .swiper-slide { background: var(--store-paper); }
@@ -124,13 +123,13 @@ body .app-inner .s-block--enhanced-slider .swiper-slide { background: var(--stor
     background: rgba(255, 255, 255, 0.88);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid color-mix(in srgb, var(--secondary-color, #303841) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--secondary-color, #3D3633) 15%, transparent);
     border-radius: 9999px;
     padding: 3px 12px;
-    box-shadow: 0 4px 16px color-mix(in srgb, var(--secondary-color, #303841) 8%, transparent);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--secondary-color, #3D3633) 8%, transparent);
 
     .site-header__topnav-action {
-      color: var(--secondary-color, #303841) !important;
+      color: var(--secondary-color, #3D3633) !important;
       font-weight: 500;
       font-size: 12.5px;
       gap: 6px;
@@ -144,7 +143,7 @@ body .app-inner .s-block--enhanced-slider .swiper-slide { background: var(--stor
 
       .site-header__topnav-icon,
       .site-header__topnav-caret {
-        color: var(--secondary-color, #303841) !important;
+        color: var(--secondary-color, #3D3633) !important;
         opacity: 0.8;
       }
 
@@ -156,7 +155,7 @@ body .app-inner .s-block--enhanced-slider .swiper-slide { background: var(--stor
     }
 
     span[aria-hidden="true"] {
-      color: color-mix(in srgb, var(--secondary-color, #303841) 20%, transparent) !important;
+      color: color-mix(in srgb, var(--secondary-color, #3D3633) 20%, transparent) !important;
     }
   }
   &__topnav-social {
@@ -182,7 +181,7 @@ body .app-inner .s-block--enhanced-slider .swiper-slide { background: var(--stor
       background: color-mix(in srgb, var(--color-primary) 10%, #ffffff) !important;
       color: var(--color-primary) !important;
       border: none !important;
-      transition: all 0.2s ease !important;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease !important;
 
       &:hover {
         background: var(--color-primary) !important;
@@ -263,7 +262,7 @@ body .app-inner .s-block--enhanced-slider .swiper-slide { background: var(--stor
 
       .site-header__topnav {
         background: var(--top-header-bg, #EFE8DD) !important;
-        border-bottom: 1px solid color-mix(in srgb, var(--secondary-color, #303841) 10%, transparent);
+        border-bottom: 1px solid color-mix(in srgb, var(--secondary-color, #3D3633) 10%, transparent);
       }
 
       .site-header__bar-outer {
@@ -334,8 +333,8 @@ body .app-inner .s-block--enhanced-slider .swiper-slide { background: var(--stor
     .site-header__bar-inner {
       background: #ffffff !important;
       border-radius: 9999px;
-      border: 1px solid color-mix(in srgb, var(--secondary-color, #303841) 12%, transparent);
-      box-shadow: 0 10px 35px color-mix(in srgb, var(--secondary-color, #303841) 8%, transparent);
+      border: 1px solid color-mix(in srgb, var(--secondary-color, #3D3633) 12%, transparent);
+      box-shadow: 0 10px 35px color-mix(in srgb, var(--secondary-color, #3D3633) 8%, transparent);
       height: 68px !important;
       min-height: 68px !important;
       max-height: 68px !important;
@@ -347,7 +346,7 @@ body .app-inner .s-block--enhanced-slider .swiper-slide { background: var(--stor
       justify-content: space-between !important;
       gap: 16px;
       position: relative;
-      transition: all 0.25s ease;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
       width: 100% !important;
       max-width: 1360px !important;
       margin-inline: auto !important;
@@ -370,7 +369,7 @@ body .app-inner .s-block--enhanced-slider .swiper-slide { background: var(--stor
       .site-header__brand-name {
         font-size: 16px;
         font-weight: 700;
-        color: var(--secondary-color, #303841);
+        color: var(--secondary-color, #3D3633);
         line-height: 1.2;
         white-space: nowrap;
         letter-spacing: -0.01em;
@@ -433,7 +432,7 @@ body .app-inner .s-block--enhanced-slider .swiper-slide { background: var(--stor
         padding: 6px 10px !important;
         font-size: 14.5px !important;
         font-weight: 500 !important;
-        color: var(--secondary-color, #303841) !important;
+        color: var(--secondary-color, #3D3633) !important;
         border-radius: 6px !important;
         white-space: nowrap !important;
         transition: color 0.2s ease !important;
@@ -532,12 +531,12 @@ body .app-inner .s-block--enhanced-slider .swiper-slide { background: var(--stor
       align-items: center !important;
       justify-content: space-between !important;
       padding: 8px 14px !important;
-      border-radius: 8px !important;
+      border-radius: 0 !important;
       font-size: 14px !important;
       font-weight: 500 !important;
-      color: var(--secondary-color, #303841) !important;
+      color: var(--secondary-color, #3D3633) !important;
       white-space: nowrap !important;
-      transition: all 0.15s ease !important;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease !important;
 
       &:hover {
         background: color-mix(in srgb, var(--color-primary) 10%, #ffffff) !important;
@@ -550,7 +549,7 @@ body .app-inner .s-block--enhanced-slider .swiper-slide { background: var(--stor
       display: flex;
       align-items: center;
       gap: 10px;
-      color: var(--store-ink, #303841);
+      color: var(--store-ink, #3D3633);
 
       /* Unified Action Buttons: Cart, User Icon, Scope, Search, Toggle */
       .header-action,
@@ -938,11 +937,10 @@ body .app-inner .s-block--enhanced-slider .swiper-slide { background: var(--stor
   min-height: 48px; padding-inline: 28px; margin-top: 30px; font-size: 16px;
   &:hover { background: var(--color-primary-dark); border-color: var(--color-primary-dark); transform: translateY(-2px); }
 }
-/* Fullscreen Video Hero: 100vh canvas positioned under floating header via z-index */
+/* Video Hero: viewport height when the hero is fullscreen, clamp height otherwise. */
 .store-hero--video {
-  height: 100vh !important;
-  min-height: 100vh !important;
-  min-height: 100dvh !important;
+  height: var(--store-hero-height, 100vh) !important;
+  min-height: var(--store-hero-height, 100vh) !important;
   position: relative;
   z-index: 1;
 
@@ -968,7 +966,7 @@ body .app-inner .s-block--enhanced-slider .swiper-slide { background: var(--stor
   h2 { font-size: clamp(40px, 5.4vw, 76px); max-width: 780px; color: white; }
   .store-hero__description { max-width: 520px; color: #fff8ee; }
   .store-hero__shade { background: linear-gradient(90deg, rgb(35 19 18 / .2), rgb(35 19 18 / .7)); }
-  .store-hero__cta { background: var(--store-paper); color: var(--secondary-color, #303841); border-color: var(--store-paper); }
+  .store-hero__cta { background: var(--store-paper); color: var(--secondary-color, #3D3633); border-color: var(--store-paper); }
 }
 [dir='ltr'] .store-hero--video .store-hero__shade { transform: scaleX(-1); }
 
@@ -1024,14 +1022,8 @@ body .app-inner .s-block--enhanced-slider .swiper-slide { background: var(--stor
 
 /* Image slide in hero slider fills the viewport below the header so the bottom aligns with 100vh */
 .s-block--enhanced-slider .store-hero:not(.store-hero--video) {
-  height: calc(100vh - (var(--top-bar-height, 38px) + 84px)) !important;
-  min-height: calc(100vh - (var(--top-bar-height, 38px) + 84px)) !important;
-  min-height: calc(100dvh - (var(--top-bar-height, 38px) + 84px)) !important;
-
-  @media (max-width: 1023px) {
-    height: calc(100dvh - (var(--app-safe-area-top, 0px) + 72px)) !important;
-    min-height: calc(100dvh - (var(--app-safe-area-top, 0px) + 72px)) !important;
-  }
+  height: var(--store-hero-height) !important;
+  min-height: 0 !important;
 
   .store-hero__inner {
     height: 100%;
@@ -1041,11 +1033,12 @@ body .app-inner .s-block--enhanced-slider .swiper-slide { background: var(--stor
   }
 }
 
-/* When hero overlay is active (e.g. hero slider containing video), image slides in the same slider also take full 100vh */
-body.has-hero-overlay .s-block--enhanced-slider .store-hero:not(.store-hero--video) {
+/* When hero fullscreen is active, image slides in the same slider also take the viewport height. */
+body.has-hero-fullscreen .s-block--enhanced-slider .store-hero:not(.store-hero--video) {
   height: 100vh !important;
   min-height: 100vh !important;
-  min-height: 100dvh !important;
+  height: 100svh !important;
+  min-height: 100svh !important;
 
   .store-hero__inner {
     @media (min-width: 1024px) {
@@ -1129,7 +1122,7 @@ body.has-hero-overlay .s-block--enhanced-slider .store-hero:not(.store-hero--vid
     opacity: 1 !important;
     cursor: pointer !important;
     margin: 0 !important;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 
     &:hover {
@@ -1228,7 +1221,7 @@ body:not(.has-hero-overlay) .s-block--enhanced-slider,
 
 /* Section rhythm: large editorial headings with a fine orange rule. */
 .s-block:not(.s-block--enhanced-slider) { margin-top: 72px; }
-.s-block__title, .s-products-carousel__head { gap: 20px; padding-bottom: 20px; margin-bottom: 28px; border-bottom: 1px solid var(--store-line); align-items: baseline; }
+.s-block__title, .s-products-carousel__head { gap: 20px; padding-bottom: 20px; margin-bottom: 28px; align-items: baseline; }
 .app-inner .s-block__title h2, .app-inner .s-products-carousel__title, .app-inner .s-slider-block__title { color: var(--store-ink); font-size: clamp(28px, 3.2vw, 44px); line-height: 1.2; font-weight: 700; letter-spacing: -.015em; }
 .s-block__title h2 span, .s-products-carousel__title span { color: var(--color-primary); }
 .s-block__display-all { color: var(--color-primary); font-size: 15px; border-radius: 0; }
@@ -1236,8 +1229,8 @@ body:not(.has-hero-overlay) .s-block--enhanced-slider,
 /* Tall photography, a persistent heart, and a compact contextual action tray. */
 .gs-card {
   color: var(--store-ink);
-  &__image { border: 0; border-radius: 3px; background: var(--store-paper-deep); aspect-ratio: var(--card-image-ratio, 4 / 5); }
-  &__photo { mix-blend-mode: multiply; }
+  &__image { border: 0; border-radius: 2px; background: var(--store-paper-deep); aspect-ratio: var(--card-image-ratio, 4 / 5); }
+  &__photo { object-fit: cover; object-position: center 20%; mix-blend-mode: multiply; }
   &__save { position: absolute; z-index: 2; inset-block-start: 12px; inset-inline-end: 12px; }
   &__save button { display: grid; place-items: center; width: 38px; height: 38px; color: var(--store-ink); background: var(--store-paper); border: 1px solid rgb(73 48 57 / .1); border-radius: 50%; transition: background .2s, color .2s; }
   &__save button:hover, &__save button[aria-pressed='true'] { background: var(--color-primary); color: white; }
@@ -1246,19 +1239,21 @@ body:not(.has-hero-overlay) .s-block--enhanced-slider,
   &__actions { border: 0; border-radius: 9999px; background: var(--store-paper); padding: 6px 10px; gap: 8px; }
   &__actions > button, &__add .s-button-element { border-color: var(--store-line); border-radius: 50%; color: var(--store-ink); background: transparent; }
   &__content { padding-top: 16px; gap: 8px; }
-  h3 { font-size: 19px; line-height: 1.4; color: var(--store-ink); }
+  h3 { font-family: var(--atelier-display-ar, var(--font-display-ar)); font-size: 18px; line-height: 1.6; font-weight: 700; color: var(--store-ink); }
   &__meta { color: var(--store-muted); }
   &__rating { font-size: 15px; width: 80px; }
   &__stars-filled { color: var(--color-primary); }
-  &__price { color: var(--store-ink); font-size: 18px; }
+  &__price { color: var(--store-ink); font-size: 17px; }
   &__price del, &__price small { color: var(--store-muted); }
   &__size { border-color: var(--store-line); color: var(--store-muted); border-radius: 2px; }
 }
 .s-block--main-links .slide--cat-entry {
-  &__media { width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 3px; background: var(--store-paper-deep); }
-  img { border-radius: 3px; }
-  h2 { width: 100%; padding: 8px 12px; background: var(--color-primary); color: white; font-size: 17px; font-weight: 500; }
-  &:hover h2 { color: white; background: var(--color-primary-dark); }
+  position: relative;
+  display: block;
+  &__media { width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 2px; background: var(--store-paper-deep); }
+  img { border-radius: 2px; }
+  h2 { position: absolute; inset-inline-start: 12px; bottom: 12px; width: auto; max-width: calc(100% - 24px); padding: 8px 14px; background: var(--store-paper); color: var(--store-ink); font-family: var(--atelier-display-ar, var(--font-display-ar)); font-size: 17px; font-weight: 700; }
+  &:hover h2 { color: var(--store-ink); background: var(--store-bone, var(--store-paper)); }
 }
 .store-services {
   gap: 0; padding-block: 28px; border-block: 1px solid var(--store-line);
@@ -1311,7 +1306,6 @@ body:not(.has-hero-overlay) .s-block--enhanced-slider,
 }
 
 @media (max-width: 767px) {
-  :root { --store-hero-height: 580px; }
   .site-header--default.site-header--home .site-header__desktop-search .site-header__search-field { background: transparent; border-bottom: 1px solid var(--store-line); }
   .store-hero__inner { padding-block: 36px 66px; gap: 28px; }
   .store-hero__copy { padding-inline: 8px; }
@@ -1342,11 +1336,11 @@ body:not(.has-hero-overlay) .s-block--enhanced-slider,
 
 .site-header .site-header__topnav {
   background: var(--top-header-bg, #EFE8DD) !important;
-  color: var(--secondary-color, #303841) !important;
+  color: var(--secondary-color, #3D3633) !important;
 }
 
 body.topnav-is-dark .site-header .site-header__topnav {
-  background: var(--secondary-color, #303841) !important;
+  background: var(--secondary-color, #3D3633) !important;
   color: #ffffff !important;
   border-bottom-color: rgba(255, 255, 255, 0.1) !important;
 
@@ -1361,7 +1355,7 @@ body.topnav-is-dark .site-header .site-header__topnav {
 .site-header__topnav .site-header__topnav-contact,
 .site-header__topnav .site-header__topnav-action,
 .site-header__topnav .site-header__topnav-icon,
-.site-header__topnav .site-header__topnav-caret { color: var(--secondary-color, #303841); }
+.site-header__topnav .site-header__topnav-caret { color: var(--secondary-color, #3D3633); }
 
 /* Shared header control geometry: account, cart, menu toggle and actions unified styling */
 .site-header {
@@ -1623,13 +1617,13 @@ body .fslightbox-container {
         width: 36px;
         height: 36px;
         border-radius: 50%;
-        background: color-mix(in srgb, var(--color-primary, #76ABAE) 12%, #ffffff);
+        background: color-mix(in srgb, var(--color-primary, #88472E) 12%, var(--store-bone, #faf4e9));
         color: var(--color-primary);
         border: 0;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        transition: all 0.2s ease;
+        transition: background-color 0.2s ease, color 0.2s ease;
 
         &:hover {
           background: var(--color-primary);
@@ -1646,7 +1640,7 @@ body .fslightbox-container {
         color: var(--store-muted);
         font-size: 14px;
         padding-block: 4px;
-        transition: all 0.2s ease;
+        transition: background-color 0.2s ease, color 0.2s ease;
 
         &:hover {
           color: var(--color-primary);
@@ -1667,7 +1661,7 @@ body .fslightbox-container {
     }
 
     salla-payments .s-payments-list-item {
-      background: #f8f8fb;
+      background: var(--atelier-bone, #F4F0EE);
       padding: 4px 8px;
       border-radius: 6px;
       border: 1px solid var(--store-line);
@@ -1676,7 +1670,7 @@ body .fslightbox-container {
 
   /* Scroll to top button */
   .store-footer__scroll-top {
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     &:hover {
       transform: translateY(-2px);
       box-shadow: 0 4px 14px rgba(73, 48, 57, 0.08);
@@ -1688,7 +1682,7 @@ body .fslightbox-container {
 body.footer-is-dark .store-footer.generic-store-footer,
 .store-footer.generic-store-footer.footer-is-dark {
   background: #111213;
-  color: #eeeeee;
+  color: var(--atelier-line, #DAD2CD);
 
   .store-footer__floating-card {
     background: #1a1b1d;

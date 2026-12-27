@@ -4,6 +4,63 @@ This document records the modifications made to `salla-react-theme` based on the
 
 ---
 
+## [Pre-republish audit — batch cards, size diet, niche defaults] - 2026-12-27
+
+Second pass before resubmitting to the Salla Themes Market: made the reviewer suggestions provable in a fresh store, removed the last per-item request pattern, and slimmed the payload.
+
+- **ProductCard batch-first:** removed the IntersectionObserver that fetched product details per visible option-product card. Swatches now render only from `options` already present in the listing batch; detail enrichment fires only on hover, focus or quick view. Added two regression tests (no fetch on render; swatches from batch options).
+- **Niche defaults (`twilight.json`):** the default home layout is now the fashion-editorial flow — atelier-cover, main-links, lookbook, seasonal-collections, reels-showcase, limited-offer, coupon-band, custom-testimonials, store-features, newsletter (`is_default`). Enhanced slider / square banners stay available but are no longer defaults. A fresh store now opens with the niche identity instead of generic blocks.
+- **Size diet (public 7.3MB → 3.1MB):** atelier JPGs converted to WebP (≤350KB each), preview refs updated; reels recompressed to 540×960 CRF 30 (1.3MB → 447KB total); removed the duplicated `public/marketplace/` copies (portal assets live in `docs/marketplace/`); untracked `docs/inspiration/` (9.4MB, kept locally); deleted a 0-byte unreferenced image. `.gitignore` now excludes `docs/inspiration/`, `.serena/`, `.twilight.preview.backup.json`, `dev-store-settings.json`.
+- **Listing copy refreshed (`docs/marketplace/MARKETPLACE_LISTING.md`):** React 19 + TanStack Start edge SSR + engine ^1.0.139 (removed stale React 18 / Twilight 2.0 / SPA claims), niche narrowed to abayas / modest fashion / occasion boutiques, added a section covering all ten reviewer features.
+- **Architecture doc:** card-enrichment rule updated to batch-first wording.
+
+### Verification
+- `pnpm check:manifest --strict`: 0 errors, 0 warnings (re-run after manifest default changes).
+- `pnpm typecheck`: passed.
+- `pnpm test -- --run`: 76 test files, 543 tests passed.
+- `pnpm build`: success. Client JS+CSS: 2.1MB raw / ~555KB gzip.
+
+## [Store review rejection recovery — niche proof, demo, tests] - 2026-12-27
+
+Salla rejected the submission for weak niche targeting, originality, cross-page consistency, merchant value and configurability. The ten suggested features already existed in code; this pass made them visible, configurable and testable.
+
+- **Demo proof (`twilight.preview.json`):** added `atelier-cover`, `seasonal-collections`, `look-table` and `reels-showcase` to the home layout; replaced the external lookbook image with bundled `/images/atelier/look.webp`; moved the expired limited-offer date to `2027-01-15T23:59` and wired products; mirrored `complementary_title` and `announcement_text` settings.
+- **Original motion assets:** generated two short vertical H.264 sample reels from bundled atelier photographs under `public/video/` (no external or copied assets).
+- **Manifest (`twilight.json`):** added the `banner_only` switch to `home.limited-offer`; improved `end_datetime` description; added a `tag` source and conditional `tabs.tag` product-tag picker to `home.seasonal-collections`; set numeric lookbook point coordinates to non-multilingual; changed `reels.video` format to `url`.
+- **Seasonal Collections:** `SeasonalCollections.tsx` now supports a `tag` tab source (`tag` field → `tags` API source) alongside category, chosen, latest, best-selling and top-rated.
+- **Consistency fixes:** lookbook pins use logical margins and a 44px hit area; lookbook close button enlarged to 44px; hint margins logical; seasonal tab weights no longer shift on selection; reel product chips style their thumbnail/name/label and captions; added shared editorial title/lede/token/focus/reduced-motion parity across the new blocks.
+- **Tests:** added coverage for `Lookbook`, `SeasonalCollections` (including tag source), `ReelsShowcase`, `LimitedOffer`, `AtelierCover`, `LookTable`, `ProductExtras` (coupon/countdown), `CompleteTheLook`, `useCountdown`, and extended `ProductCard` swatch tests.
+- **Docs:** added `docs/STORE_SUBMISSION.md` mapping the niche identity and all ten reviewer suggestions to block/setting paths and demo proof.
+
+### Verification
+- `pnpm check:manifest --strict`: 0 errors, 0 warnings.
+- `pnpm typecheck`: passed.
+- `pnpm test -- --run`: 76 test files, 541 tests passed.
+- `pnpm build`: success.
+
+## [Maintenance alert editorial bar] - 2026-12-24
+
+- Root cause: Salla's injected `salla-maintenance-alert` sits in flow above `.app-inner`, while the home overlay header is `position: absolute; top: 0`, so the header and announcement bar stacked over the alert. The alert also kept Salla's navy banner look and large CDN illustration.
+- Anchor `.app-inner` with `position: relative` only under `body.has-maintenance-bar.has-hero-overlay` so the absolute overlay header starts below the alert; scrolled fixed header behavior unchanged.
+- Restyled `salla-maintenance-alert` as a slim `--atelier-ink` bar with bone text, rose activation button, diamond ornament, hidden `alert.png`, logical close placement, focus rings, mobile wrapping and reduced-motion transitions. Close/activation behavior remains Salla's.
+- Added `tests/styles/maintenance-alert.test.ts`; no manifest or `twilight.json` changes.
+
+## [Fullscreen hero + transparent header overlay] - 2026-12-17
+
+- Added merchant switches to `home.enhanced-slider`: `hero_fullscreen` (default on) and `hero_header_overlay` (default on); mirrored in `twilight.preview.json`.
+- Image and video hero slides now both trigger the transparent header overlay on the first home block only, and both fill the viewport with `100svh` (fallback `100vh`).
+- Header loses its opaque bar over hero media and switches to white brand/icons with a stronger top scrim; once scrolled the existing pinned paper bar and ink icons return.
+- Boxed (`in_container`) and non-first sliders keep the clamp height and opaque header. Reduced-motion behavior unchanged.
+
+## [Editable settings + style consistency] - 2026-12-16
+
+- Unified typography on IBM Plex Sans Arabic body / Aref Ruqaa / Marcellus by removing the Dubai `--font-main` override in `public/fonts/dubai.css` and the Dubai preload; Dubai remains fallback.
+- Wired `--atelier-*` tokens to merchant color settings (`--theme-bg-color`, `--color-primary`, `--color-primary-dark`, `--secondary-color`) in CSS and `ThemeLayout`.
+- Added settings `back_to_top_enabled` (gate in `app/hooks/index.tsx`) and `footer_policy_links` (setting-driven `ThemeFooter` column using engine `Link`); fixed `BackToTop` visibility class.
+- Completed manifest fields: `home.marquee-strip` repeatable `items` collection, `home.image-banner` URL fields as variable-list picker; preview settings mirrored.
+- Consistency sweep: single `--store-hero-height` source, unified section rhythm, logical lookbook pin offset, flat/square product card size + swatch + add-to-bag styles, fixed stock/save badge collision, replaced legacy blue/gray tokens and stray radii across product/home/header/footer/storefront styles.
+- Fixed inline Arabic fallback in `ProductCard`; removed duplicate/conflicting margins on full-bleed bands.
+
 ## [Initial Setup & Inspiration Adaptation] - 2026-10-25
 
 ### 1. Toolchain & Dependencies
@@ -405,3 +462,119 @@ Per user directive ("مو نفس اللاي اوت اللي ارسلته! سوي
 - `pnpm typecheck`: Clean (0 errors).
 - `pnpm build`: Client & SSR bundles built in 5.09s with zero errors.
 - `pnpm test`: All **55 test files and 454 tests passed** (100%).
+
+---
+
+## [Fashion Editorial Identity — Marketplace Rejection Response] - 2026-12-13
+
+Salla rejected the theme listing for weak design quality, no niche identity and low merchant value. This entry answers each requested capability with a designed element rather than another generic block.
+
+### 1. New Home Blocks (`twilight.json` + `app/components/home`)
+- **Shoppable lookbook** (`home.lookbook`): merchant image plus up to 8 hotspots (`points.product`, `x`, `y`, `label`). All point products load in one `source:'selected'` request; pressing a pin opens a paper product card with live price, image and link. Pins clamp away from the frame edges and are keyboard reachable.
+- **Seasonal collections** (`home.seasonal-collections`): up to 6 tabs, each bound to a category, chosen products, latest, best selling or top rated. Tab list is a real `tablist` with roving selection.
+- **Product reels** (`home.reels-showcase`): vertical 9:16 clips uploaded by the merchant, muted inline playback, poster frame, play/pause control with inline SVG, and the linked product as a shop chip.
+- **Limited offer** (`home.limited-offer`): merchant end date drives a server-safe countdown; the block removes itself after expiry and shows the chosen products beneath.
+
+### 2. Product Page Value
+- **Complete the look** (`CompleteTheLook`): products sharing the merchant `complementary_tag`, falling back to Salla related products; renders at most four and never the current product.
+- **Coupon ticket** (`CouponCard`): merchant `coupon_code` and `coupon_description` with one-tap copy and clipboard fallback.
+- **Discount countdown** (`DiscountCountdown`): uses Salla's `discount_ends` beside the price, toggleable with `show_discount_countdown`.
+
+### 3. Catalogue
+- `product_card_img_ratio` is now declared in `twilight.json` (the layout already consumed it) so fashion stores can choose portrait imagery.
+- `catalog_desktop_columns` (3/4/5) drives `--store-catalog-cols` on the listing wrapper.
+- Out-of-stock cards gain `gs-card--out` plus a visible stock pill while keeping swatches and notify-when-available.
+
+### 4. Presentation
+- New `app/styles/04-components/editorial-identity.scss` loads last in `app.scss`, `critical.scss` and `critical-product.scss`. It defines editorial tokens, tab pills, hotspot cards, reel frames, countdown tiles and the coupon ticket with logical properties for RTL, `:focus-visible` states and reduced-motion fallbacks.
+
+### 5. Verification
+- Added pure tests for countdown parsing/math and merchant block-data normalization (`tests/lib/countdown.test.ts`, `tests/lib/blockData.test.ts`).
+- `pnpm check:manifest --strict`: 0 errors, 0 warnings (38 settings, 16 components).
+- `pnpm typecheck`: clean.
+- `pnpm build`: client and SSR bundles built.
+- `pnpm test`: 57 files / 453 tests passed.
+- Hallmark `sloplint` on the new stylesheet: 0 FAIL, 0 REFLEX, 0 WARN.
+
+## [Atelier Issue Redesign — Warm Editorial Shopping Experience] - 2026-12-13
+
+The first rejection response was technically complete but visually polite. This redesign treats the storefront as a shoppable magazine issue rather than a catalogue: warm paper, velvet, rosewood and a folio rhythm, with one authored idea per screen.
+
+### 1. Direction and Design System
+- Rewrote `app/styles/04-components/editorial-identity.scss` around atelier tokens: paper `#f7ecdd`, velvet `#6e2f42`, ink `#3f2430`, rose `#c2455e`, honey `#e9b44c`.
+- Self-hosted Aref Ruqaa (Arabic display), Marcellus (Latin display) and IBM Plex Sans Arabic (body 400/500/600) under `public/fonts/`; declared `@font-face` in `app/styles/app.css`.
+- Updated root palette and typography in `app/styles/app.css`, `01-settings/global.scss` and the store token mapping in `inspiration-refresh.scss`.
+- Updated `docs/DESIGN_SYSTEM.md` with the atelier token table and composition rules.
+
+### 2. New Home Blocks
+- **Atelier cover** (`home.atelier-cover`): issue label, display headline, one sentence, two actions, framed portrait print with caption and folio. Optional featured product links the cover to a product page.
+- **Look table** (`home.look-table`): numbered product rows with live prices, honey total and one add-all action through `window.salla.cart.addItem`, with idle, adding, done and failure states. Merchant order is preserved.
+- Registered both in `app/router.tsx` with block heights, full-bleed cover class and skeleton placeholders; exported from `app/components/home/index.ts`.
+- Added Arabic and English copy for both blocks.
+
+### 3. Restyled Existing Elements
+- Seasonal collections: underline tabs with rose active rule.
+- Lookbook: magazine plate caption, print frame and folio; portrait-first frame.
+- Reels: atelier plate treatment with inline play/pause and product chip.
+- Limited offer: velvet band with honey countdown.
+- Product page: folio line, display product name, rose sale price, coupon «بطاقة العدد», compact complete-the-look table.
+- Catalogue and out-of-stock cards keep `--store-catalog-cols`, portrait ratio, stock pill and notify-when-available.
+
+### 4. Verification
+- `pnpm check:manifest --strict`: 0 errors, 0 warnings (38 settings, 18 components).
+- `pnpm typecheck`: clean.
+- `pnpm build`: success.
+- `pnpm test -- --run`: 57 files / 453 tests passed.
+- Hallmark `sloplint`: 0 FAIL, 0 REFLEX, 0 WARN.
+
+## [dt-Khadija-Inspired Warm Fashion Language] - 2026-12-15
+
+The atelier concept stayed, but its palette and imagery language moved closer to the calm, warm fashion reference the merchant supplied: sand paper, terracotta, cocoa and large photography.
+
+### 1. Palette and Type
+- Shifted the atelier tokens from pink/plum to warm sand and terracotta: paper `#f5eee2`, bone `#faf4e9`, cocoa `#5b3528`, cocoa-deep `#42251c`, ink `#3a2e28`, muted `#8a7466`, terracotta `#ad5427`, terracotta-deep `#8f421c`, ochre `#d99a3d`, line `#ddc9ae`.
+- Updated `app/styles/app.css`, `app/styles/critical.scss`, `app/styles/01-settings/global.scss`, `editorial-identity.scss`, `inspiration-refresh.scss`, `twilight.json` defaults and `twilight.preview.json`.
+- Kept Aref Ruqaa for Arabic display, Marcellus for Latin display and IBM Plex Sans Arabic for body copy.
+- `ThemeLayout` now sets palette properties with priority so a stale dashboard colour cannot override the active theme settings.
+
+### 2. Composition
+- Cover print is now a cinematic full-bleed crop (`object-fit: cover`, `object-position: center 20%`, `mix-blend-mode: multiply`), with the headline first on mobile.
+- Countdown replaced boxed tiles with very large Marcellus digits and small ochre unit labels.
+- Product card names use the Arabic display face at 18px/1.6, prices stay body face, image corners are 2px and image positioning favors portrait fashion photography.
+- Section headings are larger, section rules removed, tabs use the display face with a terracotta active line.
+- Category tiles use an overlapping paper label block with ink display text instead of a filled primary bar.
+- Primary buttons use terracotta with bone text so pale dashboard brand colours cannot produce unreadable white-on-pale buttons.
+
+### 3. Cleanup
+- Removed `transition: all` from `inspiration-refresh.scss` and `reference-card.scss`, replacing it with explicit colour/opacity/transform properties.
+- Tokenized hardcoded card colours in `reference-card.scss`.
+- Updated `docs/DESIGN_SYSTEM.md` token table and lookbook ratio.
+
+### 4. Verification
+- `pnpm check:manifest --strict`: 0 errors, 0 warnings (38 settings, 18 components).
+- `pnpm typecheck`: clean.
+- `pnpm build`: success.
+- `pnpm test -- --run`: 57 files / 453 tests passed.
+- Hallmark `sloplint`: 0 FAIL, 0 REFLEX, 0 WARN.
+
+## [Khadija Storefront Re-skin] - 2026-12-16
+
+- Re-tokenized palette to #EEEAE8 / #F4F0EE / #D9CFC9 / #3D3633 / #736C69 / #88472E / #6E3823 / #DAD2CD with 0px radius across editorial-identity, inspiration-refresh, global, app/critical styles, ThemeLayout fallback, twilight.json and twilight.preview.json.
+- Created `public/images/patterns/damask.svg` and `app/styles/04-components/khadija.scss` (imported last in app, critical and critical-product).
+- Added home blocks: `CouponBand` (home.coupon-band), `ImageBanner` (home.image-banner), `MarqueeStrip` (home.marquee-strip), `Newsletter` (home.newsletter); wired in home index, router configs, twilight.json components, locales and preview layout.
+- Added `AnnouncementMarquee` in Header with `announcement_enabled` / `announcement_text` settings and wishlist heart action using engine useWishlist.
+- Rewrote `ThemeFooter` to centered About + 3 columns + bottom bar preserving Salla menu/social/trust/payments/merchant data; ThemeLayout now uses it. Added `BackToTop` via body:end hook.
+- Added `banner_only` mode to LimitedOffer.
+- Restyled hero, offer, category tiles, banners, product cards, blog, testimonials, photos, store features and product page containers for the Khadija layout.
+- Updated twilight.preview.json to the new block order; manifest strict check passes.
+
+## [Luxury Visual Polish Pass] - 2026-12-24
+
+CSS-first refinement of the Khadija storefront; no new blocks or manifest changes.
+
+- Added shared editorial type/motion/status tokens plus `.editorial-kicker` and `.editorial-ornament` in `editorial-identity.scss`; replaced remaining hardcoded title/status literals in `home-blocks.scss` and `khadija.scss`.
+- Header uses `color-mix` paper bars and duration tokens; hero uses shared scrim tokens, active-photo Ken Burns, a scroll cue, and hairline progress pagination.
+- Category tiles, square/image banners, coupon band, marquee, testimonials, photos, store features, newsletter, product cards, footer and back-to-top received tokenized hover/focus parity and editorial details (ticket notches, edge fade/pause, quote ornament, scrim/line photo reveal, hairline features grid/accent icon plates, link underline offsets, mobile-safe back-to-top).
+- `CouponBand` copy button announces state with `aria-label` + `aria-live`; testimonial stars use token classes; `BackToTop` tracks body/document scroll containers.
+- Added `app/hooks/useReveal.ts` and `app/styles/05-utilities/reveal.scss` for SSR-safe, below-fold-only home section reveals (hero excluded, visible without JS, disabled under reduced motion); wired from `ThemeLayout` and imported after `khadija` in `app.scss`/`critical.scss`.
+- Updated `docs/UI_DECISIONS.md` with the polish rules.

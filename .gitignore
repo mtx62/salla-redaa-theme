@@ -12,3 +12,9 @@ tsconfig.tsbuildinfo
 app/routeTree.gen.ts
 __pycache__/
 *.pyc
+
+# Local-only reference and tooling artifacts
+docs/inspiration/
+.serena/
+.twilight.preview.backup.json
+dev-store-settings.json

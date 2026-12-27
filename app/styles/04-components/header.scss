@@ -127,7 +127,7 @@
 }
 
 .header-action {
-  @apply inline-grid place-items-center w-10 h-10 rounded-[10px] bg-[#f8f8fb] border border-[#eee] text-[#3d4750] transition-all duration-300;
+  @apply inline-grid place-items-center w-10 h-10 rounded-none bg-[#F4F0EE] border border-[#DAD2CD] text-[#3D3633] transition-all duration-300;
 
   &:hover {
     @apply bg-primary border-primary text-white;
@@ -726,7 +726,7 @@
   /* The divider is each item's inline-end border. */
   .s-menu-topnav-item {
     @apply px-3;
-    border-inline-end: 1px solid var(--store-line, #dfcfbc);
+    border-inline-end: 1px solid var(--store-line, #DAD2CD);
 
     &:first-child {
       @apply ps-0;
@@ -1126,9 +1126,9 @@ body.topnav-is-dark .site-header--lite .site-header__bar {
   gap: 12px;
   min-height: 46px;
   padding-inline: 18px;
-  border: 1px solid #eee;
-  border-radius: 10px;
-  background: #f8f8fb;
+  border: 1px solid #DAD2CD;
+  border-radius: 0;
+  background: #F4F0EE;
   color: #686e7d;
   text-align: start;
   transition: border-color .2s;

@@ -33,6 +33,10 @@ export interface EnhancedSliderProps {
     slider_animation_enabled?: boolean;
     /** twilight.json `auto_play`: move to the next slide on a timer. On unless switched off. */
     auto_play?: boolean;
+    /** twilight.json `hero_fullscreen`: make the first-block hero fill the viewport. */
+    hero_fullscreen?: boolean;
+    /** twilight.json `hero_header_overlay`: float a transparent header over the hero media. */
+    hero_header_overlay?: boolean;
     position?: number;
     in_container?: boolean;
     priority?: boolean;
@@ -329,23 +333,24 @@ export const EnhancedSlider = memo(function EnhancedSlider({ data }: EnhancedSli
 
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
 
-  // Keep hero overlay active for the hero block whenever it contains a video slide so layout and header height remain stable across slide changes
   const activeSlide = slides[activeSlideIndex] ?? slides[0];
   const activeIsVideo = motionAllowed && Boolean(
     parseSlideVideo(activeSlide?.video || (activeSlide as Record<string, unknown>)?.[`slides.video`])
   );
-  const isOverlayActive = isFirstBlock && (hasVideo || activeIsVideo);
+  // Fullscreen hero and transparent header overlay apply to image and video slides
+  // alike, only for the first block and never inside a boxed container.
+  const fullscreen = data.hero_fullscreen !== false && isFirstBlock && !inContainer;
+  const overlay = data.hero_header_overlay !== false && isFirstBlock && !inContainer;
 
   useEffect(() => {
-    if (isOverlayActive && typeof document !== 'undefined') {
-      document.body.classList.add('has-hero-overlay');
-      return () => {
-        document.body.classList.remove('has-hero-overlay');
-      };
-    } else if (typeof document !== 'undefined') {
+    if (typeof document === 'undefined') return;
+    document.body.classList.toggle('has-hero-overlay', overlay);
+    document.body.classList.toggle('has-hero-fullscreen', fullscreen);
+    return () => {
       document.body.classList.remove('has-hero-overlay');
-    }
-  }, [isOverlayActive]);
+      document.body.classList.remove('has-hero-fullscreen');
+    };
+  }, [overlay, fullscreen]);
 
   const handleSlideChange = useCallback((e: any) => {
     const swiper = e?.detail ?? e;
@@ -360,7 +365,7 @@ export const EnhancedSlider = memo(function EnhancedSlider({ data }: EnhancedSli
   const first = slides[0];
 
   return (
-    <div className={`enhanced-slider ${activeIsVideo ? 'enhanced-slider--video-active' : 'enhanced-slider--image-active'}`} ref={root}>
+    <div className={`enhanced-slider ${activeIsVideo ? 'enhanced-slider--video-active' : 'enhanced-slider--image-active'}${fullscreen ? ' enhanced-slider--fullscreen' : ''}`} ref={root}>
       <SallaSlider
         id={`main-slider-${position}`}
         // Swiper's autoplay redraws every frame for its countdown, so a single slide skips it.

@@ -502,4 +502,45 @@ describe('EnhancedSlider', () => {
       expect(container.querySelector('.store-hero__background img')?.getAttribute('src')).toBe('slide1.jpg');
     });
   });
+
+  describe('hero fullscreen and header overlay settings', () => {
+    it('enables fullscreen and header overlay by default for the first-block image hero', () => {
+      const { container } = render(<EnhancedSlider data={{ slider_banner: mockSlides }} />);
+      expect(container.querySelector('.enhanced-slider')?.classList.contains('enhanced-slider--fullscreen')).toBe(true);
+      expect(document.body.classList.contains('has-hero-fullscreen')).toBe(true);
+      expect(document.body.classList.contains('has-hero-overlay')).toBe(true);
+    });
+
+    it('lets the merchant switch fullscreen and header overlay off', () => {
+      const { container } = render(
+        <EnhancedSlider
+          data={{ slider_banner: mockSlides, hero_fullscreen: false, hero_header_overlay: false }}
+        />
+      );
+      expect(container.querySelector('.enhanced-slider')?.classList.contains('enhanced-slider--fullscreen')).toBe(false);
+      expect(document.body.classList.contains('has-hero-fullscreen')).toBe(false);
+      expect(document.body.classList.contains('has-hero-overlay')).toBe(false);
+    });
+
+    it('skips fullscreen and overlay inside a container or outside the first block', () => {
+      const { container, rerender } = render(
+        <EnhancedSlider data={{ slider_banner: mockSlides, in_container: true }} />
+      );
+      expect(container.querySelector('.enhanced-slider')?.classList.contains('enhanced-slider--fullscreen')).toBe(false);
+      expect(document.body.classList.contains('has-hero-fullscreen')).toBe(false);
+      expect(document.body.classList.contains('has-hero-overlay')).toBe(false);
+
+      rerender(<EnhancedSlider data={{ slider_banner: mockSlides, position: 2 }} />);
+      expect(document.body.classList.contains('has-hero-fullscreen')).toBe(false);
+      expect(document.body.classList.contains('has-hero-overlay')).toBe(false);
+    });
+
+    it('clears the body classes when the hero unmounts', () => {
+      const { unmount } = render(<EnhancedSlider data={{ slider_banner: mockSlides }} />);
+      expect(document.body.classList.contains('has-hero-overlay')).toBe(true);
+      unmount();
+      expect(document.body.classList.contains('has-hero-fullscreen')).toBe(false);
+      expect(document.body.classList.contains('has-hero-overlay')).toBe(false);
+    });
+  });
 });

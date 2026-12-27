@@ -81,7 +81,7 @@
     @apply p-0;
   }
 
-  /* "التقييم العام" label — the number + stars speak for themselves */
+  /* Overall rating label: the number + stars speak for themselves */
   .s-reviews-summary-overall-label {
     @apply hidden;
   }
@@ -107,7 +107,7 @@
     @apply m-0 text-xs text-inherit;
   }
 
-  /* "%100 أوصوا بالمنتج" — separated from the overall score by a short vertical
+  /* Recommendation percentage: separated from the overall score by a short vertical
      rule (50% height, centred) drawn as a pseudo-element rather than a border. */
   .s-reviews-summary-header-section {
     @apply relative flex flex-col items-start gap-0.5 ps-5;
@@ -160,7 +160,7 @@
   .s-reviews-summary-progress {
     @apply block flex-1;
 
-    /* "هدف الحملة" — salla-progress-bar's donation/campaign header, force-set by
+    /* Campaign goal: salla-progress-bar's donation/campaign header, force-set by
        its lang-subscribe callback; it has no meaning here. */
     .s-progress-bar-header {
       @apply hidden;
@@ -189,7 +189,7 @@
     fill: var(--rev-accent);
   }
 
-  /* ---- list header ("N تعليقات" + sort) ----------------------------- */
+  /* ---- list header (N comments + sort) ----------------------------- */
   .s-comments-header {
     @apply mb-4 flex items-center justify-between border-b pb-3;
     border-color: var(--rev-line);
@@ -310,7 +310,7 @@
     }
   }
 
-  /* the factors toggle ("التفاصيل ⌃"), when a review has rating factors */
+  /* the factors toggle, when a review has rating factors */
   .s-comments-item-review-factors-toggle {
     @apply text-xs;
     color: var(--rev-muted);

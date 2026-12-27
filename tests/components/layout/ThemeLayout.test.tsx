@@ -18,6 +18,7 @@ vi.mock('@salla.sa/twilight-theme-engine/hooks/useUser', () => ({
   useUser: () => ({ isLoggedIn: true }),
 }));
 vi.mock('@salla.sa/twilight-theme-engine/layout', () => ({ Footer: () => null }));
+vi.mock('../../../app/components/layout/ThemeFooter', () => ({ ThemeFooter: () => null }));
 vi.mock('../../../app/components/layout/Header', () => ({ Header: () => null }));
 vi.mock('../../../app/components/layout/ImportantLinksSheet', () => ({
   ImportantLinksSheet: () => null,
