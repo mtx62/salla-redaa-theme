@@ -81,26 +81,32 @@
 
 #### السلايدات التسويقية وبيانات الإدخال المعتمدة (وفق قيود سلة: العنوان ≤ 30 حرف، الوصف ≤ 100 حرف):
 
-1. **الصورة 1:** `docs/marketplace/01-hero-showcase.png`
-   * **العنوان (عربي):** `هيدر سينمائي وهوية فاخرة` (24 حرف)
-   * **الوصف (عربي):** `هيدر عائم مدمج بفيديو وتموجات ناعمة مع كبسولة زجاجية لاختيار اللغة تمنح متجرك فخامة استثنائية.` (94 حرف)
-   * **العنوان (إنجليزي):** `Floating Header & Identity` (26 حرف)
-   * **الوصف (إنجليزي):** `Floating editorial navbar with video banner and frosted glass language capsule for luxury stores.` (97 حرف)
+1. **الصورة 1:** `docs/marketplace/slide-1-identity.png` (1600x1200)
+   * **العنوان (عربي):** `هوية تحريرية لمتاجر الأزياء` (26 حرف)
+   * **الوصف (عربي):** `واجهة تحريرية دافئة بخطوط عربية فاخرة وألوان هادئة صممت خصيصا لمتاجر العبايات والأزياء المحتشمة.` (95 حرف)
+   * **العنوان (إنجليزي):** `Fashion Editorial Identity` (26 حرف)
+   * **الوصف (إنجليزي):** `Warm editorial storefront with refined Arabic type, crafted for abaya and modest-fashion boutiques.` (98 حرف)
 
-2. **الصورة 2:** `docs/marketplace/02-products-showcase.png`
-   * **العنوان (عربي):** `بطاقات منتجات تفاعلية ذكية` (26 حرف)
-   * **الوصف (عربي):** `عرض فاخر بتبديل صور الهوفر، وشارات الخصم الذهبية، وتقييم النجوم مع إضافة سريعة وخيارات مقاسات.` (94 حرف)
-   * **العنوان (إنجليزي):** `Interactive Product Cards` (25 حرف)
-   * **الوصف (إنجليزي):** `Luxury cards with hover image switch, gold discount badges, star ratings, and instant quick-buy.` (96 حرف)
+2. **الصورة 2:** `docs/marketplace/slide-2-lookbook.png` (1600x1200)
+   * **العنوان (عربي):** `إطلالة تسوقية تفاعلية` (21 حرف)
+   * **الوصف (عربي):** `نقاط على صورة الإطلالة يحددها التاجر تفتح المنتجات مباشرة من الصورة.` (66 حرف)
+   * **العنوان (إنجليزي):** `Shoppable Lookbook` (18 حرف)
+   * **الوصف (إنجليزي):** `Merchant-placed hotspots on the lookbook image open products directly.` (69 حرف)
 
-3. **الصورة 3:** `docs/marketplace/03-experience-showcase.png`
-   * **العنوان (عربي):** `أقسام تحريرية وتجارب العملاء` (28 حرف)
-   * **الوصف (عربي):** `بانرات مربعة أنيقة وسلايدر مخصص لآراء وتقييمات العملاء مع إبراز مميزات المتجر والشحن السريع.` (92 حرف)
-   * **العنوان (إنجليزي):** `Editorial Story & Reviews` (25 حرف)
-   * **الوصف (إنجليزي):** `Square editorial banners, reviews slider, and store features badges to build customer trust.` (92 حرف)
+3. **الصورة 3:** `docs/marketplace/slide-3-seasonal.png` (1600x1200)
+   * **العنوان (عربي):** `مجموعات موسمية بتبويبات` (22 حرف)
+   * **الوصف (عربي):** `تبويبات صيف وشتاء ومناسبات، لكل تبويب منتجات أو تصنيف يختاره التاجر.` (68 حرف)
+   * **العنوان (إنجليزي):** `Seasonal Collection Tabs` (24 حرف)
+   * **الوصف (إنجليزي):** `Summer, winter and occasion tabs, each with merchant-chosen products or categories.` (83 حرف)
 
-4. **الصورة 4:** `docs/marketplace/04-footer-trust-showcase.png`
-   * **العنوان (عربي):** `فوتر عائم وبوابات دفع وتوثيق` (28 حرف)
-   * **الوصف (عربي):** `فوتر يبرز توثيق المركز السعودي للأعمال SBC، الرقم الضريبي، وكافة بوابات الدفع مدى، تمارا، وتابي.` (96 حرف)
-   * **العنوان (إنجليزي):** `Floating Footer & Payments` (26 حرف)
-   * **الوصف (إنجليزي):** `Modern island footer highlighting official SBC verification, VAT, Mada, Apple Pay, and Tamara.` (94 حرف)
+4. **الصورة 4:** `docs/marketplace/slide-4-countdown.png` (1600x1200)
+   * **العنوان (عربي):** `عداد العرض المحدود` (18 حرف)
+   * **الوصف (عربي):** `عداد تنازلي لعرض محدود بتاريخ انتهاء يحدده التاجر، مع منتجات مختارة بأسعار الخصم.` (80 حرف)
+   * **العنوان (إنجليزي):** `Limited Offer Countdown` (23 حرف)
+   * **الوصف (إنجليزي):** `Countdown to a merchant-set offer end date, with hand-picked products at sale prices.` (85 حرف)
+
+5. **الصورة 5:** `docs/marketplace/slide-5-coupon.png` (1600x1200)
+   * **العنوان (عربي):** `كوبون خصم في صفحة المنتج` (24 حرف)
+   * **الوصف (عربي):** `كوبون يحدده التاجر يظهر قرب السعر مع زر نسخ فوري، وعداد لخصم سلة ينتهي تلقائيا.` (78 حرف)
+   * **العنوان (إنجليزي):** `Product Coupon & Sale Timer` (27 حرف)
+   * **الوصف (إنجليزي):** `Merchant coupon with one-tap copy beside the price, plus Salla discount countdown.` (82 حرف)

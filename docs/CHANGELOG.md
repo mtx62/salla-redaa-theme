@@ -4,6 +4,12 @@ This document records the modifications made to `salla-react-theme` based on the
 
 ---
 
+## [Marketplace screenshots refresh — new design proof] - 2026-12-27
+
+- Replaced the four stale Nov-17 showcase slides with five 1600x1200 captures of the current fashion-editorial design, taken from the live demo-store preview: identity hero, shoppable lookbook pins, seasonal tabs, limited-offer countdown, and product-page coupon with copy button.
+- Updated `docs/marketplace/MARKETPLACE_LISTING.md` slide copy (ar/en titles ≤30 chars, descriptions ≤100 chars) to match the new captures; removed old `01..04-*-showcase.{jpg,png}` assets.
+- Demo-store junk metadata (concatenated size strings, model-number rows) is store data, not theme output; hidden only for marketing captures.
+
 ## [Republish prep — rename, portal metadata, withdrawal] - 2026-12-27
 
 - Renamed the theme to «الرداء» / «Redaa» (one word under 14 chars per marketplace rule; «رداء» was already taken by another theme). Updated `twilight.json` name + niche description (ar/en), `package.json` name (`redaa`), and the titles in `docs/marketplace/MARKETPLACE_LISTING.md` and `docs/STORE_SUBMISSION.md`.
