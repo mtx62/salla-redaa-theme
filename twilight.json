@@ -1592,6 +1592,34 @@
                     "value": "<div ><img class='w-full' src='https://cdn.salla.network/images/themes/raed/preview-images/custom-testimonials.png?v=1.1'></div>"
                 },
                 {
+                    "id": "title",
+                    "key": "ffad478a-dacf-4fb4-89aa-348d402f906c",
+                    "type": "string",
+                    "format": "text",
+                    "label": "عنوان القسم",
+                    "description": null,
+                    "labelHTML": null,
+                    "placeholder": "ماذا يقول عملاؤنا",
+                    "icon": "sicon-format-text-alt",
+                    "value": null,
+                    "multilanguage": true,
+                    "required": false
+                },
+                {
+                    "id": "description",
+                    "key": "e0c88745-202d-42d9-b535-83050c4c85c5",
+                    "type": "string",
+                    "format": "text",
+                    "label": "وصف قصير",
+                    "description": null,
+                    "labelHTML": null,
+                    "placeholder": "تجارب حقيقية من عميلاتنا.",
+                    "icon": "sicon-format-text-alt",
+                    "value": null,
+                    "multilanguage": true,
+                    "required": false
+                },
+                {
                     "id": "items",
                     "key": "0473eb46-c7f5-44c5-bd6f-b1fe716a5e64",
                     "type": "collection",
@@ -1603,28 +1631,22 @@
                     "icon": "sicon-list-add",
                     "value": [
                         {
-                            "items.name": "ندى الحسيني",
-                            "items.avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_female.png",
+                            "items.name": "سارة",
+                            "items.avatar": "/images/testimonials/u-1.jpg",
                             "items.stars": 5,
-                            "items.text": "وصلتني اليوم  وطلعت جميلة متحمسة أجربها ❤️"
+                            "items.text": "الجودة تفوق التوقعات، والتفاصيل رائعة."
                         },
                         {
-                            "items.name": "خالد الأحمد",
-                            "items.avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_male.png",
+                            "items.name": "نورة",
+                            "items.avatar": "/images/testimonials/u-2.jpg",
                             "items.stars": 5,
-                            "items.text": "اشتريت من هنا لعيالي وصراحة شئ لا يعلى عليه 👏"
+                            "items.text": "التوصيل سريع والتغليف أنيق جدًا."
                         },
                         {
-                            "items.name": "خالد المسعودي",
-                            "items.avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_male.png",
+                            "items.name": "ليان",
+                            "items.avatar": "/images/testimonials/u-2.jpg",
                             "items.stars": 5,
-                            "items.text": "رهيبين يفكون أزمة. 👌"
-                        },
-                        {
-                            "items.name": "عبدالعزيز اليامي",
-                            "items.avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_male.png",
-                            "items.stars": 5,
-                            "items.text": "أحب هذا المتجر وتعاملهم الراقي مع العملاء ❤️"
+                            "items.text": "أصبح متجري المفضل للعبايات."
                         }
                     ],
                     "fields": [

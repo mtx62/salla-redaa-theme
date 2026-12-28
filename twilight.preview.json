@@ -122,7 +122,7 @@
         "categories": [
           {
             "name": "العبايات",
-            "image": "/images/atelier/pexels-abaya.webp",
+            "image": "/images/atelier/abaya-shop.webp",
             "url": "/products"
           },
           {
@@ -284,7 +284,7 @@
           },
           {
             "video": "/video/look-reel-2.mp4",
-            "poster": "/images/atelier/pexels-abaya.webp",
+            "poster": "/images/atelier/look.webp",
             "product": "1825167726",
             "caption": "تفاصيل الحجاب"
           }
@@ -307,16 +307,19 @@
         "items": [
           {
             "name": "سارة",
+            "avatar": "/images/testimonials/u-1.jpg",
             "text": "الجودة تفوق التوقعات، والتفاصيل رائعة.",
             "stars": 5
           },
           {
             "name": "نورة",
+            "avatar": "/images/testimonials/u-2.jpg",
             "text": "التوصيل سريع والتغليف أنيق جدًا.",
             "stars": 5
           },
           {
             "name": "ليان",
+            "avatar": "/images/testimonials/u-2.jpg",
             "text": "أصبح متجري المفضل للعبايات.",
             "stars": 5
           }
@@ -329,7 +332,7 @@
       "fields": {
         "items": [
           {
-            "image": "/images/atelier/pexels-abaya.webp",
+            "image": "/images/atelier/abaya-shop.webp",
             "url": "/products"
           },
           {

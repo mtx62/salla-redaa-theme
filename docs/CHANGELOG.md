@@ -4,6 +4,14 @@ This document records the modifications made to `salla-react-theme` based on the
 
 ---
 
+## [Demo store home setup and docs sync] - 2026-12-28
+
+- Configured the demo store home page (store 161503223, theme draft version 1921897547) with the full fashion-editorial layout: 17 blocks in preview order (enhanced-slider, atelier-cover, limited-offer, main-links, enhanced-square-banners, seasonal-collections, fixed-products, coupon-band, image-banner, lookbook, look-table, reels-showcase, marquee-strip, custom-testimonials, photos-slider, store-features, newsletter) with Arabic content and bundled theme assets. Removed the leftover AI bundle block.
+- Replaced off-brand demo imagery: the male editorial photo (`pexels-abaya.webp`) is no longer used in main-links, reels posters or photos-slider; the male avatar (`u-3.jpg`) is no longer used in testimonials.
+- `twilight.preview.json`: synced the same image fixes and added testimonial avatars.
+- `twilight.json`: added `title` and `description` fields to `home.custom-testimonials` (matching component code) and refreshed its default items to the three on-brand female testimonials.
+- Updated `docs/marketplace/MARKETPLACE_LISTING.md` sections 1-4 from the stale «رِداء جديد» 1.0.0 copy to the current «الرداء» 1.3.0 editorial identity, highlights and feature mapping.
+
 ## [Portal listing completed and resubmitted] - 2026-12-28
 
 - Uploaded the fifth compressed slide (`slide-5-coupon.webp`) to the Partners portal through `upload/image` and registered it on the theme, so all five 1600x1200 WebP slides are attached with the ar/en titles and descriptions from the listing doc.
