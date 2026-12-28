@@ -4,6 +4,12 @@ This document records the modifications made to `salla-react-theme` based on the
 
 ---
 
+## [Portal listing completed and resubmitted] - 2026-12-28
+
+- Uploaded the fifth compressed slide (`slide-5-coupon.webp`) to the Partners portal through `upload/image` and registered it on the theme, so all five 1600x1200 WebP slides are attached with the ar/en titles and descriptions from the listing doc.
+- Filled the portal theme listing: full Arabic/English description for the fashion-editorial identity and the ten reviewer features, and the 512x512 logo (`docs/marketplace/theme-icon.png`). Portal `short_description` stayed at its default value (the API accepted but ignored the field).
+- Resubmitted the theme for review: publication request 195751493 (release 1.3.0) built from commit `f7f03b5` on master (`ready`, 181s). Theme is now read-only under review.
+
 ## [Portal slides compressed for upload] - 2026-12-28
 
 - Portal screenshot uploader enforces a 200KB per-image limit (1600x1200 max dimensions). Converted the five showcase PNGs (~1.7MB each) to WebP q80 (22-112KB), replaced the PNGs in `docs/marketplace/`, updated listing references, removed the temporary `public/__slide1.png` capture copy.
